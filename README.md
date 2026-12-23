@@ -24,6 +24,9 @@ Everything visitors see about meetings, projects, votes and money is built from 
 5. `python3 tools/preview.py /tmp/preview` makes a private copy to review.
 6. Merge to `main` to publish.
 
+## Facebook posts
+Two per meeting: one before, one after, each with a link to the site. Copy a file in `tools/posts/`, change the words, then run `python3 tools/posts.py tools/posts/DATE.json OUTPUT_FOLDER`.
+
 ## Data rules
 - **Meeting status:** `unofficial` (recording and agenda), then `packet` (minutes in the next agenda packet), then `official` (posted by the city).
 - **Vote `kind`:** `out` = city spending, `in` = money coming in, `""` = not counted. A contract vote that repeats an approved bid is `""`, so no dollar is counted twice.
