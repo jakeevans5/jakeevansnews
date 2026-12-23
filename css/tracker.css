@@ -46,5 +46,5 @@
 .gt-track em.report, .gt-key em.report { background: #fff; }
 .gt-key em { display: inline-block; vertical-align: -2px; margin: 0 4px 0 0; } .gt-key em + em, .gt-key em.report { margin-left: 14px; }
 .trk-card:focus { outline: 3px solid #1d4ed8; outline-offset: 2px; }
-@media (max-width: 700px) { .gt-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 6px; } .gt-head span:first-child { display: none; } .gt-row button { padding: 8px 0 2px; } .gt-track { margin: 0 8px; } }
+@media (max-width: 700px) { .gt-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 6px; } .gt-head > span { display: none; } .gt-row button { padding: 8px 0 2px; } .gt-track { margin: 0 8px; } }
 @media (max-width: 560px) { .trk .trk-funds thead th { white-space: normal; } .trk .trk-funds td { letter-spacing: -0.02em; } .trk th, .trk td { padding: 9px 8px; } .trk .trk-funds { font-size: 13px; } .trk .trk-funds th, .trk .trk-funds td { font-size: 12.5px; padding: 9px 3px; } }
