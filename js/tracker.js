@@ -5,7 +5,7 @@
   function src(d) { var m = T.meetings[d]; return m[2] || "https://ecode360.com/NE3370/document/" + m[1] + ".pdf"; }
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-  function link(d) { var m = T.meetings[d]; return m[1] || m[2] ? '<a href="' + src(d) + '" target="_blank" rel="noopener">' + day(d) + ' minutes</a>' : '<strong>' + day(d) + ' recording, unofficial</strong>'; }
+  function link(d) { var m = T.meetings[d]; return m[1] || m[2] ? '<a href="' + src(d) + '" target="_blank" rel="noopener">' + day(d) + ' ' + (m[3] || 'minutes') + '</a>' : '<strong>' + day(d) + ' recording, unofficial</strong>'; }
   function opts(sel, list) { sel.innerHTML += list.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join(""); }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(); }
 
@@ -65,13 +65,16 @@
   function mil(n) { return "$" + (n / 1e6).toFixed(1) + " million"; }
   function bars(id, rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
-    $(id).innerHTML = rows.map(function (r) { return '<div class="bar-row"><span>' + esc(r[0]) + '</span><div><i style="width:' + Math.max(0.4, 100 * r[1] / max) + '%"></i></div><strong>' + whole(r[1]) + '</strong></div>'; }).join("");
+    $(id).innerHTML = rows.map(function (r) { return '<div class="bar-row"><span>' + esc(r[0]) + '</span><div' + (r.length > 2 ? ' class="has-spent"' : '') + '><i style="width:' + Math.max(0.4, 100 * r[1] / max) + '%">' + (r[2] ? '<b style="width:' + 100 * r[2] / r[1] + '%"></b>' : '') + (r[3] ? '<u style="width:' + 100 * r[3] / r[1] + '%"></u>' : '') + '</i></div><strong>' + whole(r[1]) + '</strong>' +
+        (r.length > 2 ? '<small>' + (r[2] ? whole(r[2]) : 'Nothing') + ' spent' + (r[3] ? ', ' + whole(r[3]) + ' under contract' : '') + '</small>' : '') + '</div>'; }).join("");
   }
   function pg(n) { return '<a href="' + B.pdf + '#page=' + n + '" target="_blank" rel="noopener">Budget page ' + n + '</a>'; }
   var cap = sum(B.capital), op = sum(B.operating), rev = sum(B.revenue);
   $("b-total").textContent = mil(cap + op);
   $("b-lead").innerHTML = '<strong>' + mil(cap) + '</strong> is for buildings, equipment and other big projects. The other <strong>' + mil(op) + '</strong> runs city services.';
   $("b-src").innerHTML = 'Source: <a href="' + B.pdf + '" target="_blank" rel="noopener">adopted budget</a>, pages 12 and 85.';
+  function col(a, i) { return a.reduce(function (s, x) { return s + (x[i] || 0); }, 0); }
+  $("b-sofar").innerHTML = 'As of ' + B.asOf + ', two months into the budget year, the city had spent <strong>' + mil(col(B.capital, 2) + col(B.operating, 2)) + '</strong>. Another <strong>' + mil(col(B.capital, 3)) + '</strong> of big-project money was under contract. Source: <a href="' + B.statusPdf + '" target="_blank" rel="noopener">monthly budget report</a>.';
   $("b-revnote").textContent = "The city expects " + mil(rev) + " in new money. The rest comes from the water and sewer sale and other savings.";
   bars("b-capital", B.capital); bars("b-operating", B.operating); bars("b-revenue", B.revenue); bars("b-reserves", B.reserves);
   $("b-plan").innerHTML = '<div class="plan-row plan-head"><span></span>' + B.years.map(function (y) { return '<b>' + y + '</b>'; }).join("") + '</div>' + B.plan.map(function (p) {

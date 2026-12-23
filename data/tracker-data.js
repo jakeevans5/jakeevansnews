@@ -23,8 +23,8 @@ window.TRACKER = {
     "2026-10-27": ["Special session, copy from the agenda packet", "", "/records/2026-10-27-minutes.pdf"],
     "2026-11-03": ["Regular session, copy from the agenda packet", "", "/records/2026-11-03-minutes.pdf"],
     "2026-11-17": ["Regular session, copy from the agenda packet", "", "/records/2026-11-17-minutes.pdf"],
-    "2026-12-01": ["Regular session, unsigned draft from the agenda packet", "", "/records/2026-12-01-minutes.pdf"],
-    "2026-12-15": ["Regular session, from a transcript of the meeting recording. Unofficial until minutes are approved.", ""]
+    "2026-12-01": ["Regular session, copy from the agenda packet", "", "/records/2026-12-01-minutes.pdf"],
+    "2026-12-15": ["Regular session. Vote results are from the meeting recording and are unofficial until minutes are approved.", "", "/records/2026-12-15-agenda-packet-excerpt.pdf", "agenda packet"]
   },
   votes: [
     ["2026-04-21","Bill 2026-21","Crosslines Ministries real estate agreement (Restoration Life Center)","Property",null,"","Failed",3,4,0,""],
@@ -189,9 +189,9 @@ window.TRACKER = {
     ["2026-12-01","Res. 2026-51","Morse Park culvert engineering: Allgeier, Martin & Associates","Parks",56000,"out","Passed",7,0,0,"Not-to-exceed amount. Staff said the project will need a budget amendment."],
     ["2026-12-01","Endorsement","Support a nonprofit's request for 150 federal blankets for people experiencing homelessness","Council",null,"","Passed",7,0,0,""],
     ["2026-12-01","Study","Fire Station No. 2 expansion study: BKV Group","Public safety",5000,"out","Passed",7,0,0,"Planning study only. Paid from public safety funds."],
-    ["2026-12-15","Bill 2026-86","Year-end amendment to the FY2026 budget (second vote)","Finance",null,"","Passed",6,0,0,"Corrected first. Staff said a formula error had overstated the increases by about $1.273 million."],
+    ["2026-12-15","Bill 2026-86","Year-end amendment to the FY2026 budget (second vote)","Finance",null,"","Passed",6,0,0,"Corrected first. A formula error had overstated the total change in fund balance by about $1.27 million."],
     ["2026-12-15","Purchase","Two golf course mowers: Professional Turf Products and Van Wall","Parks",163377.88,"out","Passed",6,0,0,"Greens mower $59,064.84 and fairway mower $104,313.04."],
-    ["2026-12-15","Bill 2026-87","Amendment to the FY2027 budget","Finance",null,"","Passed",6,0,0,"Staff said it raises the city's total fund balance by $266,033."],
+    ["2026-12-15","Bill 2026-87","Amendment to the FY2027 budget","Finance",null,"","Passed",6,0,0,"Raises the city's total fund balance by $266,033."],
     ["2026-12-15","Res. 2026-52","Updated animal shelter agreement with the Joplin Humane Society","Public safety",null,"","Passed",6,0,0,"Updates prices and services in the existing contract."]
   ],
   projects: [
@@ -199,7 +199,7 @@ window.TRACKER = {
     ["Rocketdyne Park and Clubhouse","Contracts approved","Parks","$3,972,172.86","Park and clubhouse $3,424,000 and playground $548,172.86. The splash pad is extra, estimated at $481,330 to $553,200.",[["2026-07-07","Inclusive playground concept presented.","report"],["2026-08-04","Council approved a grant application for the splash pad, with a 50% city match."],["2026-10-06","Council approved the low bid of six, 7-0."],["2026-10-20","Construction contract approved, 7-0."],["2026-11-03","Phase 1 playground agreement approved, 7-0."],["2026-12-15","Council favored park hours of 6 a.m. to 10 p.m. Staff will bring back an ordinance.","report"]],"$6,170,000 in total: $4,170,000 for the park and $2,000,000 for the golf course."],
     ["Water and Sewer System Sale","Sold","Utilities","","Buyer: Missouri-American Water. The sale was approved in August 2025.",[["2026-05-05","Rate increases put on hold pending the sale.","report"],["2026-07-07","Water tank contract ended; the buyer takes over maintenance."],["2026-08-18","City water and sewer code rewritten, effective October 1."],["2026-09-01","Council voted to close the Water and Sewer Fund and settle the remaining transfers."],["2026-10-06","Asset transfer letter ratified."]]],
     ["Daugherty Road Detention Basin","In engineering","Stormwater","Up to $177,000","Engineering by Allgeier, Martin & Associates. The city also receives donated land and $100,000.",[["2026-06-02","Council backed bringing a contract forward after the owner offered land and funding.","report"],["2026-07-07","Letter of intent approved."],["2026-08-18","Donation agreement and engineering contract approved."]],"$823,578."],
-    ["McCord Street and Lower School Branch Drainage","Seeking grant","Stormwater","$1,222,597","Estimate: $581,747 from the city and $640,850 in grant funds.",[["2026-07-21","Council approved seeking a Community Development Block Grant."],["2026-12-15","Council agreed to pursue a FEMA grant for stormwater work from McCord Street to Spring Street.","report"]],"$1,222,597."],
+    ["McCord Street and Lower School Branch Drainage","Seeking grant","Stormwater","$1,222,597","Estimate: $581,747 from the city and $640,850 in grant funds.",[["2026-07-21","Council approved seeking a Community Development Block Grant."],["2026-12-15","Council agreed to pursue a FEMA grant for stormwater work along School Branch, from McCord Street to Spring Street.","report"]],"$1,222,597."],
     ["2026 Street Overlay and Surfacing","Contracts approved","Streets","$491,759.98","Overlay $204,241.10, micro-surfacing $241,518.88 and restriping $46,000.",[["2026-05-19","Overlay and micro-surfacing bids approved."],["2026-06-02","Contracts approved for about 1.1 miles of overlay and 3.2 miles of micro-surfacing."],["2026-09-01","Restriping of the square and Industrial Drive approved."]]],
     ["Highway 59 Project","Change order approved","Streets","About $824,307","Revised contract total, Blevins Asphalt.",[["2026-07-07","Change Order No. 1 added $31,156.73."]]],
     ["Morse Park Trail Improvements","Contracts approved","Parks","$45,308","Sidewalk connection $19,760 and Phase 4 lighting $25,548.",[["2026-08-18","Sidewalk connection bid approved."],["2026-09-01","Sidewalk contract approved."],["2026-10-06","Phase 4 trail lighting bid approved."],["2026-10-20","Lighting contract approved."]]],
