@@ -5,7 +5,7 @@
   function src(d) { var m = T.meetings[d]; return m[2] || "https://ecode360.com/NE3370/document/" + m[1] + ".pdf"; }
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-  function link(d) { return '<a href="' + src(d) + '" target="_blank" rel="noopener">' + day(d) + ' minutes</a>'; }
+  function link(d) { var m = T.meetings[d]; return m[1] || m[2] ? '<a href="' + src(d) + '" target="_blank" rel="noopener">' + day(d) + ' minutes</a>' : '<strong>' + day(d) + ' recording, unofficial</strong>'; }
   function opts(sel, list) { sel.innerHTML += list.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join(""); }
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i; }).sort(); }
 
@@ -97,7 +97,7 @@
 
   // Records
   $("r-list").innerHTML = Object.keys(T.meetings).sort().reverse().map(function (d) { return '<li>' + link(d) + ' <span class="trk-note">' + T.meetings[d][0] + '</span></li>'; }).join("");
-  $("trk-asof").textContent = "Covers council minutes from April 21 through " + T.through + ". Last updated " + T.updated + ".";
+  $("trk-asof").textContent = "Covers council meetings from April 21 through " + T.through + ". Last updated " + T.updated + ".";
 
   // Tabs
   var names = ["projects", "budget", "money", "votes", "records"];
