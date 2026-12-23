@@ -8,6 +8,9 @@
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/tracker.css">
   <link rel="icon" href="/assets/favicons/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 <body class="jenews-home">
   <div class="jenews-wrap">
@@ -25,6 +28,11 @@
 
       <section id="tab-projects">
         <div class="trk-tools"><label>Topic<select id="p-topic"><option value="">All topics</option></select></label></div>
+        <h3 class="trk-h">Timeline</h3>
+        <p class="trk-note">Each bar runs from the first to the latest council action in the posted minutes. It is not a construction schedule. Select a project for details.</p>
+        <p class="trk-note gt-key"><em class="vote"></em> Council vote <em class="report"></em> Report or discussion</p>
+        <div class="gt" id="p-gantt"></div>
+        <h3 class="trk-h">Project details</h3>
         <div class="trk-grid" id="p-list"></div>
       </section>
 

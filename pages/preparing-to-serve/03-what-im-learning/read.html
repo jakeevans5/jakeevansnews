@@ -5,6 +5,10 @@
   <title>Preparing to Serve – Part</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="stylesheet" href="/css/style.css" />
+  <link rel="icon" href="/assets/favicons/favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 </head>
 <body class="jenews-home">
   <div class="jenews-wrap">
@@ -64,6 +68,8 @@
       })
       .then(text => {
         document.getElementById("markdown-output").innerHTML = marked.parse(text);
+        const heading = document.querySelector("#markdown-output h1, #markdown-output h2");
+        if (heading) document.title = heading.textContent + " | Jake Evans News";
         setupNavigation(file);
       })
       .catch(err => {

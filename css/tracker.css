@@ -31,4 +31,20 @@
 .trk [hidden] { display: none; }
 .trk button:focus-visible, .trk summary:focus-visible, .trk a:focus-visible, .trk input:focus-visible, .trk select:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 .trk-records li { margin: 10px 0; }
+.gt { background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 6px 16px 10px; }
+.gt-row { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 16px; align-items: stretch; border-top: 1px solid #e5e7eb; }
+.gt-head, .gt-head + .gt-row { border-top: 0; }
+.gt-row button { font: 600 14.5px/1.3 system-ui, sans-serif; text-align: left; background: none; border: 0; padding: 9px 0; min-height: 44px; color: #1e3a8a; cursor: pointer; }
+.gt-row button:hover { text-decoration: underline; }
+.gt-row small { display: block; font-size: 13px; font-weight: 400; color: #4b5563; }
+.gt-track { position: relative; min-height: 26px; margin-right: 10px; }
+.gt-track span { position: absolute; top: 5px; font-size: 13px; color: #4b5563; }
+.gt-track i { position: absolute; top: 0; bottom: 0; width: 1px; background: #e5e7eb; }
+.gt-track b { position: absolute; top: calc(50% - 5px); height: 10px; background: #93c5fd; }
+.gt-track em, .gt-key em { width: 14px; height: 14px; box-sizing: border-box; border-radius: 50%; border: 3px solid #1e3a8a; background: #1e3a8a; }
+.gt-track em { position: absolute; top: calc(50% - 7px); margin-left: -7px; }
+.gt-track em.report, .gt-key em.report { background: #fff; }
+.gt-key em { display: inline-block; vertical-align: -2px; margin: 0 4px 0 0; } .gt-key em + em, .gt-key em.report { margin-left: 14px; }
+.trk-card:focus { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+@media (max-width: 700px) { .gt-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 6px; } .gt-head span:first-child { display: none; } .gt-row button { padding: 8px 0 2px; } .gt-track { margin: 0 8px; } }
 @media (max-width: 560px) { .trk .trk-funds thead th { white-space: normal; } .trk .trk-funds td { letter-spacing: -0.02em; } .trk th, .trk td { padding: 9px 8px; } .trk .trk-funds { font-size: 13px; } .trk .trk-funds th, .trk .trk-funds td { font-size: 12.5px; padding: 9px 3px; } }

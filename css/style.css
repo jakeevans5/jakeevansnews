@@ -579,3 +579,9 @@ a:focus {
 .gov101-logo {
   margin-bottom: 18px; /* or try 20–24px depending on feel */
 }
+
+/* Phones: stack the series cards so they fit the screen */
+@media (max-width: 640px) {
+  .jenews-grid-parts { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
+  .centered-photo { height: 260px; }
+}

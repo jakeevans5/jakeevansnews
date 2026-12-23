@@ -13,4 +13,4 @@ This is my first Markdown article, now hosted **right on my site!**
 
 ---
 
-🔗 [Back to Home](index.html)
+🔗 [Back to Home](/)

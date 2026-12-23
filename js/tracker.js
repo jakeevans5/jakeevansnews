@@ -15,12 +15,37 @@
     var t = $("p-topic").value;
     $("p-list").innerHTML = T.projects.filter(function (p) { return !t || p[2] === t; }).map(function (p) {
       var last = p[5][p[5].length - 1][0];
-      return '<article class="trk-card"><div class="trk-row"><span class="trk-topic">' + p[2] + '</span><span class="trk-stage">' + p[1] + '</span></div><h3>' + esc(p[0]) + '</h3>' +
+      return '<article class="trk-card" id="proj-' + T.projects.indexOf(p) + '" tabindex="-1"><div class="trk-row"><span class="trk-topic">' + p[2] + '</span><span class="trk-stage">' + p[1] + '</span></div><h3>' + esc(p[0]) + '</h3>' +
         (p[3] ? '<p class="trk-amt">' + p[3] + '</p>' : '') + '<p class="trk-note">' + esc(p[4]) + '</p><p class="trk-note">Last council action or report: ' + day(last) + '</p>' +
         '<details><summary>Timeline and sources</summary><ol>' + p[5].map(function (e) { return '<li>' + esc(e[1]) + ' ' + link(e[0]) + '</li>'; }).join("") + '</ol></details></article>';
     }).join("");
   }
-  $("p-topic").onchange = projects; projects();
+
+  // Timeline: one row per project, one mark per council action
+  var T0 = Date.UTC(2026, 3, 1), T1 = Date.UTC(2026, 10, 1);
+  T.projects.forEach(function (p) { p[5].forEach(function (e) { var q = e[0].split("-"); T1 = Math.max(T1, Date.UTC(+q[0], +q[1], 1)); }); });
+  function pct(ms) { return (100 * (ms - T0) / (T1 - T0)).toFixed(2); }
+  function at(d) { var q = d.split("-"); return pct(Date.UTC(q[0], q[1] - 1, q[2])); }
+  function timeline() {
+    var t = $("p-topic").value, months = "", lines = "", m = new Date(T0);
+    while (+m < T1) {
+      months += '<span style="left:' + pct(+m) + '%">' + MON[m.getUTCMonth()] + '</span>';
+      lines += '<i style="left:' + pct(+m) + '%"></i>';
+      m.setUTCMonth(m.getUTCMonth() + 1);
+    }
+    $("p-gantt").innerHTML = '<div class="gt-row gt-head"><span></span><div class="gt-track">' + months + '</div></div>' + T.projects.map(function (p, i) {
+      if (t && p[2] !== t) return "";
+      var a = at(p[5][0][0]), b = at(p[5][p[5].length - 1][0]);
+      return '<div class="gt-row"><button type="button" data-p="' + i + '">' + esc(p[0]) + '<small>' + p[1] + '</small></button><div class="gt-track" role="img" aria-label="' +
+        esc(p[5].map(function (e) { return day(e[0]) + ": " + e[1]; }).join(" ")).replace(/"/g, "&quot;") + '">' + lines + '<b style="left:' + a + '%;width:' + (b - a) + '%"></b>' +
+        p[5].map(function (e) { return '<em class="' + (e[2] || "vote") + '" style="left:' + at(e[0]) + '%" title="' + day(e[0]) + ': ' + esc(e[1]).replace(/"/g, "&quot;") + '"></em>'; }).join("") + '</div></div>';
+    }).join("");
+    $("p-gantt").querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () { var c = $("proj-" + b.dataset.p); c.querySelector("details").open = true; c.scrollIntoView({ block: "center" }); c.focus({ preventScroll: true }); };
+    });
+  }
+  function drawProjects() { projects(); timeline(); }
+  $("p-topic").onchange = drawProjects; drawProjects();
 
   // Money
   $("m-funds").innerHTML = T.audit.funds.map(function (f) { return '<tr><th scope="row">' + f[0] + '</th><td>' + money(f[1]) + '</td><td>' + money(f[2]) + '</td><td>' + money(f[3]) + '</td></tr>'; }).join("") +
@@ -42,9 +67,8 @@
     }).slice().reverse();
     $("v-count").textContent = list.length + " of " + T.votes.length + " entries";
     $("v-list").innerHTML = list.map(function (v) {
-      var jake = v[11] || (v[6] === "Failed" ? "No" : "Yes");
       return '<article class="trk-vote"><div class="trk-row"><span class="trk-topic">' + day(v[0]) + ' · ' + v[1] + '</span><span class="trk-res ' + (v[6] === "Failed" ? "no" : "yes") + '">' + v[6] + ' ' + v[7] + '-' + v[8] + (v[9] ? '-' + v[9] : '') + '</span></div><h3>' + esc(v[2]) + '</h3><p class="trk-note">' +
-        (v[4] ? '<strong>' + money(v[4]) + '.</strong> ' : '') + (v[10] ? esc(v[10]) + ' ' : '') + '</p><p class="trk-note">Jake\u2019s vote: <strong>' + jake + '</strong> · ' + link(v[0]) + '</p></article>';
+        (v[4] ? '<strong>' + money(v[4]) + '.</strong> ' : '') + (v[10] ? esc(v[10]) + ' ' : '') + '</p><p class="trk-note">' + link(v[0]) + '</p></article>';
     }).join("") || '<p>No entries match. Try a different word or topic.</p>';
   }
   ["v-q", "v-topic", "v-res"].forEach(function (i) { $(i).oninput = votes; }); votes();
