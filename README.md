@@ -11,7 +11,8 @@ Everything visitors see about meetings, projects, votes and money is built from 
 | `data/votes.json` | One record per council decision |
 | `data/projects.json` | One record per project, with its history and map location |
 | `data/budget.json` | Budget, spending so far, cash, sales tax, five-year plan, audit |
-| `data/site.json` | Last-updated date, next meeting, corrections |
+| `data/site.json` | Last-updated date, next meeting, missing meetings, corrections |
+| `data/guides.cjs` | The newer Government 101 guides, with links to the rules behind them |
 | `records/` | Public PDFs the site links to |
 
 ## Update

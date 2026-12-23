@@ -3,9 +3,10 @@ Usage: python3 tools/preview.py OUTPUT_FOLDER   (PDFs and the older guide pages 
 import os, re, shutil, sys, glob
 out = sys.argv[1]; shutil.rmtree(out, ignore_errors=True); LIVE = 'https://www.jakeevansnews.com'
 new = ['index.html', 'money/index.html', 'votes/index.html', 'about-the-data/index.html', 'projects/index.html', 'meetings/index.html'] + glob.glob('projects/*/index.html') + glob.glob('meetings/*/index.html')
+guides = [f for f in glob.glob('pages/government-101/*/*.html') if '/css/site.css' in open(f, encoding='utf8').read()]; new += guides
 def link(m, up):
     q, p = m[1], m[2]
-    if p.startswith(('/pages/', '/records/', '/feed')): return q + LIVE + p
+    if p.startswith(('/pages/', '/records/', '/feed')) and p.split('#')[0][1:] not in guides: return q + LIVE + p
     path, _, h = p.partition('#'); path = path[1:]
     if path == '' or path.endswith('/'): path += 'index.html'
     return q + up + path + ('#' + h if h else '')

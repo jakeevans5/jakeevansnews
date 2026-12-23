@@ -131,6 +131,13 @@ details.all > summary { cursor: pointer; font-weight: 650; padding: 12px 0; colo
 .flt { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 14px; margin: 4px 0 18px; max-width: 860px; } .flt label { font-size: 15px; font-weight: 650; } .flt input, .flt select { display: block; width: 100%; min-height: 48px; margin-top: 5px; padding: 10px 12px; border: 1.5px solid #6d8087; border-radius: 6px; background: #fff; color: var(--ink); font-size: 16px; }
 .who { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; } .who img { width: 200px; height: 200px; object-fit: cover; object-position: center 15%; border-radius: 50%; }
 .prose h2 { margin: 40px 0 12px; } .prose li { margin-bottom: 8px; max-width: 68ch; }
+/* guides */
+.guide h2 { margin: 38px 0 10px; } .guide li { margin-bottom: 8px; max-width: 66ch; } .guide .lead { font: 500 24px/1.4 var(--serif); margin-bottom: 0; }
+.flow { list-style: none; counter-reset: s; padding: 0; margin: 16px 0 20px; } .flow li { counter-increment: s; position: relative; padding: 2px 0 20px 54px; margin: 0 !important; } .flow li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 34px; height: 34px; border-radius: 50%; background: var(--deep); color: #fff; font-weight: 700; display: grid; place-items: center; } .flow li:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: 38px; bottom: 4px; width: 3px; background: var(--rule); }
+.ag { margin: 14px 0; } .ag dt { font-weight: 650; padding-top: 14px; border-top: 1px solid var(--rule); } .ag dd { margin: 0; padding-bottom: 14px; max-width: 66ch; }
+.tip { background: var(--land); border-radius: 6px; padding: 20px 24px; margin: 28px 0; } .tip p { margin: 6px 0 0; }
+.seats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin: 16px 0; } .seats i, .pk i { font-style: normal; font-weight: 650; font-size: 15px; line-height: 1.25; background: var(--deep); color: #fff; border-radius: 4px; padding: 14px 6px; text-align: center; } .seats .l { background: var(--land); color: var(--ink); }
+.pk { display: flex; gap: 4px; margin: 16px 0; } .pk i { min-width: 84px; padding: 16px 10px; } .pk i:first-child { background: var(--pin); } .pk i:last-child { background: #3b7f97; }
 [hidden] { display: none !important; }
 @media (max-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1fr); } .hero .map { height: 380px; } .hero-t { padding: 34px 16px 36px; }
@@ -142,6 +149,7 @@ details.all > summary { cursor: pointer; font-weight: 650; padding: 12px 0; colo
 @media (max-width: 560px) {
   .big { grid-template-columns: minmax(0, 1fr); } .flt { grid-template-columns: 1fr 1fr; } .flt label:first-child { grid-column: 1 / -1; }
   .hist li { grid-template-columns: minmax(0, 1fr); } .vt { grid-template-columns: minmax(0, 1fr) 118px; gap: 2px 12px; } .tl i { width: 11px; height: 11px; }
+  .seats { grid-template-columns: repeat(4, minmax(0, 1fr)); } .guide .lead { font-size: 21px; }
   .who { grid-template-columns: minmax(0, 1fr); } .who img { width: 140px; height: 140px; } .steps.lg { font-size: 13px; } .cols { height: 200px; } .cols div, .cols b { font-size: 13px; } .cols b { visibility: hidden; } .cols .hot b, .cols div:last-child b { visibility: visible; }
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
