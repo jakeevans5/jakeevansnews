@@ -160,6 +160,6 @@ window.TRACKER = {
   audit: {
     label: "Fiscal year ended September 30, 2025",
     source: "https://neoshomo.gov/Archive/ViewFile/Item/94",
-    funds: [["General",8835977,4137424,10813019],["Street Sales Tax",2070020,1511375,2648071],["Fire Sales Tax",1027256,2134141,969328],["Capital Improvement",3509246,5313270,1110387],["Other governmental funds",3717738,2440753,8137341]]
+    funds: [["General",8835977,4137424,10813019],["Street Sales Tax",2070020,1511375,2648071],["Fire Sales Tax",1027256,2134141,969328],["Capital Improvement",3509246,5313270,1110387],["Other funds",3717738,2440753,8137341]]
   }
 };
