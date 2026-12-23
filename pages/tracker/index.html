@@ -21,7 +21,8 @@
       <p class="trk-asof" id="trk-asof"></p>
       <div class="trk-tabs" role="group" aria-label="Tracker sections">
         <button type="button" id="btn-projects">Projects</button>
-        <button type="button" id="btn-money">Money</button>
+        <button type="button" id="btn-budget">Budget</button>
+        <button type="button" id="btn-money">Spending</button>
         <button type="button" id="btn-votes">Council votes</button>
         <button type="button" id="btn-records">Records</button>
       </div>
@@ -36,13 +37,39 @@
         <div class="trk-grid" id="p-list"></div>
       </section>
 
-      <section id="tab-money" hidden>
-        <h3 class="trk-h">City funds at last audit</h3>
+      <section id="tab-budget" hidden>
+        <h3 class="trk-h">The city plans to spend <span id="b-total"></span> this budget year</h3>
+        <p id="b-lead"></p>
+        <p class="trk-note">Budget year: October 1, 2026 to September 30, 2027. <span id="b-src"></span> Money moved between city funds is counted only once here, so this total is lower than the one in the budget ordinance.</p>
+
+        <h3 class="trk-h">Buildings, equipment and other big projects</h3>
+        <div class="bar" id="b-capital"></div>
+        <h3 class="trk-h">Everyday operations</h3>
+        <div class="bar" id="b-operating"></div>
+        <h3 class="trk-h">Where this year’s money comes from</h3>
+        <p class="trk-note" id="b-revnote"></p>
+        <div class="bar" id="b-revenue"></div>
+
+        <h3 class="trk-h">Money from the water and sewer sale</h3>
+        <p>The city’s 2025 audit listed a negotiated price of <strong>$34,500,000</strong>. The FY2027 budget sets aside these amounts in the General Fund:</p>
+        <div class="bar" id="b-reserves"></div>
+
+        <h3 class="trk-h">What is planned over five years</h3>
+        <p class="trk-note">Budget years run October through September. Amounts after FY2027 are forecasts, not approved spending. Some projects already have contracts, which are under Projects.</p>
+        <div class="plan" id="b-plan"></div>
+
+        <h3 class="trk-h">City debt</h3>
+        <p>The budget plans for the city to be free of bond debt this year. The last scheduled payment is May 1, 2027, with $240,000 in principal left.</p>
+
+        <h3 class="trk-h">Last completed audit</h3>
         <p class="trk-note" id="m-audit"></p>
         <div class="trk-scroll"><table class="trk-funds"><thead><tr><th>Fund</th><th>Money in</th><th>Money out</th><th>Year-end balance</th></tr></thead><tbody id="m-funds"></tbody></table></div>
-        <p class="trk-note">These are the city's governmental funds. Water and sewer were reported separately. Transfers between funds are not shown, so in minus out will not equal the change in balance.</p>
+        <p class="trk-note">These are the city's governmental funds. Water and sewer were reported separately. Transfers between funds are not shown, so in minus out will not equal the change in balance. The auditors gave a clean opinion and reported no findings.</p>
         <h3 class="trk-h">Property tax rate</h3>
         <p>Council set the FY2027 rate at <strong>$0.3956</strong> per $100 of assessed value on August 18, 2026. The FY2026 rate was $0.3356.</p>
+        </section>
+
+      <section id="tab-money" hidden>
         <h3 class="trk-h">Spending approved by council</h3>
         <p class="trk-note">Largest first. These are the amounts council approved, not what has been paid. Items priced per unit, or with no amount in the minutes, are under Council votes.</p>
         <div class="trk-scroll"><table class="trk-bids"><thead><tr><th class="trk-num">Approved</th><th>For</th><th>Source</th></tr></thead><tbody id="m-out"></tbody></table></div>
@@ -67,6 +94,7 @@
         <h3 class="trk-h">Other public records</h3>
         <ul class="trk-records">
           <li><a href="https://ecode360.com/NE3370/documents/Minutes" target="_blank" rel="noopener">All posted council minutes, back to 1886</a></li>
+          <li><a href="/records/fy2027-adopted-budget.pdf" target="_blank" rel="noopener">Adopted city budget, fiscal year 2027 (PDF, 160 pages)</a></li>
           <li><a href="https://neoshomo.gov/Archive/ViewFile/Item/94" target="_blank" rel="noopener">City financial statements, fiscal year 2025</a></li>
           <li><a href="https://www.neoshomo.gov/agendacenter" target="_blank" rel="noopener">City agenda center</a></li>
         </ul>
@@ -81,6 +109,7 @@
     loadHTML('site-footer', '/partials/footer.html');
   </script>
   <script src="/data/tracker-data.js"></script>
+  <script src="/data/budget-data.js"></script>
   <script src="/js/tracker.js"></script>
 </body>
 </html>

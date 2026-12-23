@@ -45,6 +45,17 @@
 .gt-track em { position: absolute; top: calc(50% - 7px); margin-left: -7px; }
 .gt-track em.report, .gt-key em.report { background: #fff; }
 .gt-key em { display: inline-block; vertical-align: -2px; margin: 0 4px 0 0; } .gt-key em + em, .gt-key em.report { margin-left: 14px; }
+.bar { background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 8px 16px; }
+.bar-row { display: grid; grid-template-columns: 240px minmax(0, 1fr) 110px; gap: 14px; align-items: center; padding: 6px 0; font-size: 15px; }
+.bar-row div { height: 16px; } .bar-row i { display: block; height: 100%; background: #1d4ed8; border-radius: 0 3px 3px 0; }
+.bar-row strong { text-align: right; font-variant-numeric: tabular-nums; }
+.plan { background: #fff; border: 1px solid #d1d5db; border-radius: 12px; padding: 4px 16px; }
+.plan-row { display: grid; grid-template-columns: minmax(0, 1fr) repeat(5, 98px); gap: 6px; align-items: center; padding: 10px 0; border-top: 1px solid #e5e7eb; font-size: 15px; }
+.plan-head { border-top: 0; } .plan-head b { font-size: 14px; color: #374151; text-align: center; }
+.plan-row .trk-note { display: block; margin: 2px 0 0; }
+.plan-row em { font-style: normal; font-size: 14px; font-weight: 650; text-align: center; padding: 9px 2px; border-radius: 6px; background: #dbeafe; color: #1e3a8a; font-variant-numeric: tabular-nums; }
+.plan-row em.none { background: none; border-bottom: 1px dotted #9ca3af; border-radius: 0; padding: 0; }
 .trk-card:focus { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+@media (max-width: 760px) { .bar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; } .bar-row div { grid-column: 1 / -1; grid-row: 2; height: 10px; } .plan .plan-head { display: none; } .plan-row { display: flex; flex-wrap: wrap; } .plan-row > div { flex: 1 0 100%; } .plan-row em { padding: 7px 10px; } .plan-row em::before { content: attr(data-y) ": "; font-weight: 400; } .plan-row em.none { display: none; } .plan-row:nth-child(2) { border-top: 0; } }
 @media (max-width: 700px) { .gt-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding-bottom: 6px; } .gt-head > span { display: none; } .gt-row button { padding: 8px 0 2px; } .gt-track { margin: 0 8px; } }
 @media (max-width: 560px) { .trk .trk-funds thead th { white-space: normal; } .trk .trk-funds td { letter-spacing: -0.02em; } .trk th, .trk td { padding: 9px 8px; } .trk .trk-funds { font-size: 13px; } .trk .trk-funds th, .trk .trk-funds td { font-size: 12.5px; padding: 9px 3px; } }

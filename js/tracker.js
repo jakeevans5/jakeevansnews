@@ -16,7 +16,7 @@
     $("p-list").innerHTML = T.projects.filter(function (p) { return !t || p[2] === t; }).map(function (p) {
       var last = p[5][p[5].length - 1][0];
       return '<article class="trk-card" id="proj-' + T.projects.indexOf(p) + '" tabindex="-1"><div class="trk-row"><span class="trk-topic">' + p[2] + '</span><span class="trk-stage">' + p[1] + '</span></div><h3>' + esc(p[0]) + '</h3>' +
-        (p[3] ? '<p class="trk-amt">' + p[3] + '</p>' : '') + '<p class="trk-note">' + esc(p[4]) + '</p><p class="trk-note">Last council action or report: ' + day(last) + '</p>' +
+        (p[3] ? '<p class="trk-amt">' + p[3] + '</p>' : '') + '<p class="trk-note">' + esc(p[4]) + '</p>' + (p[6] ? '<p class="trk-note"><strong>In the FY2027 budget:</strong> ' + esc(p[6]) + '</p>' : '') + '<p class="trk-note">Last council action or report: ' + day(last) + '</p>' +
         '<details><summary>Timeline and sources</summary><ol>' + p[5].map(function (e) { return '<li>' + esc(e[1]) + ' ' + link(e[0]) + '</li>'; }).join("") + '</ol></details></article>';
     }).join("");
   }
@@ -58,6 +58,28 @@
   }
   $("m-out").innerHTML = moneyRows("out"); $("m-in").innerHTML = moneyRows("in");
 
+  // Budget
+  var B = window.BUDGET;
+  function sum(a) { return a.reduce(function (s, x) { return s + x[1]; }, 0); }
+  function whole(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  function mil(n) { return "$" + (n / 1e6).toFixed(1) + " million"; }
+  function bars(id, rows) {
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }));
+    $(id).innerHTML = rows.map(function (r) { return '<div class="bar-row"><span>' + esc(r[0]) + '</span><div><i style="width:' + Math.max(0.4, 100 * r[1] / max) + '%"></i></div><strong>' + whole(r[1]) + '</strong></div>'; }).join("");
+  }
+  function pg(n) { return '<a href="' + B.pdf + '#page=' + n + '" target="_blank" rel="noopener">Budget page ' + n + '</a>'; }
+  var cap = sum(B.capital), op = sum(B.operating), rev = sum(B.revenue);
+  $("b-total").textContent = mil(cap + op);
+  $("b-lead").innerHTML = '<strong>' + mil(cap) + '</strong> is for buildings, equipment and other big projects. The other <strong>' + mil(op) + '</strong> runs city services.';
+  $("b-src").innerHTML = 'Source: <a href="' + B.pdf + '" target="_blank" rel="noopener">adopted budget</a>, pages 12 and 85.';
+  $("b-revnote").textContent = "The city expects " + mil(rev) + " in new money. The rest comes from the water and sewer sale and other savings.";
+  bars("b-capital", B.capital); bars("b-operating", B.operating); bars("b-revenue", B.revenue); bars("b-reserves", B.reserves);
+  $("b-plan").innerHTML = '<div class="plan-row plan-head"><span></span>' + B.years.map(function (y) { return '<b>' + y + '</b>'; }).join("") + '</div>' + B.plan.map(function (p) {
+    return '<div class="plan-row"><div><strong>' + esc(p[0]) + '</strong><span class="trk-note">' + (p[2] ? esc(p[2]) + ' ' : '') + pg(p[4]) + '</span></div>' + p[3].map(function (a, i) {
+      return a ? '<em data-y="' + B.years[i] + '">' + (a === "finish" ? "Finishes" : whole(a)) + '</em>' : '<em class="none"></em>';
+    }).join("") + '</div>';
+  }).join("");
+
   // Votes
   opts($("v-topic"), uniq(T.votes.map(function (v) { return v[3]; })));
   function votes() {
@@ -78,7 +100,7 @@
   $("trk-asof").textContent = "Covers council minutes from April 21 through " + T.through + ". Last updated " + T.updated + ".";
 
   // Tabs
-  var names = ["projects", "money", "votes", "records"];
+  var names = ["projects", "budget", "money", "votes", "records"];
   function show(n) {
     if (names.indexOf(n) < 0) n = "projects";
     names.forEach(function (x) { $("tab-" + x).hidden = x !== n; $("btn-" + x).setAttribute("aria-pressed", x === n); });
