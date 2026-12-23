@@ -15,6 +15,11 @@
   "match": "public safety center|move gas lines",
   "events": [
    {
+    "date": "2023-08-15",
+    "text": "Staff proposed $500,000 in the FY2024 budget for drawings and a cost estimate.",
+    "kind": "report"
+   },
+   {
     "date": "2024-01-16",
     "text": "Council approved buying land from Haas Warehousing for the site.",
     "kind": "vote"
@@ -98,6 +103,11 @@
   "approx": false,
   "match": "rocketdyne|aquatic and park|aquatic center",
   "events": [
+   {
+    "date": "2023-03-07",
+    "text": "Staff first suggested an aquatic center on about 20 acres west of the golf course.",
+    "kind": "report"
+   },
    {
     "date": "2024-02-06",
     "text": "Staff showed early plans for a water park, and council agreed to move forward with the idea.",
@@ -198,6 +208,11 @@
   "place": "Lincoln, Coler and Adams streets to Brook Street",
   "match": "lower school branch|high school branch|hatchery branch|coler street|arpa stormwater",
   "events": [
+   {
+    "date": "2023-02-21",
+    "text": "Engineering by Allgeier, Martin & Associates approved for up to $1,012,000, first vote. The city was approved for a federal grant.",
+    "kind": "vote"
+   },
    {
     "date": "2024-04-16",
     "text": "Parts of North Lincoln and West Adams streets were cleared to close for the work, first votes.",
@@ -478,7 +493,7 @@
   "lat": null,
   "lon": null,
   "approx": false,
-  "match": "highway 59",
+  "match": "highway 59(?! south| traffic)",
   "events": [
    {
     "date": "2024-07-16",
@@ -623,6 +638,11 @@
   "approx": false,
   "match": "buffalo creek",
   "events": [
+   {
+    "date": "2023-02-21",
+    "text": "Engineering by Allgeier, Martin & Associates approved for up to $207,700, first vote.",
+    "kind": "vote"
+   },
    {
     "date": "2024-11-05",
     "text": "Council approved applying for a state grant. The cost was estimated at $1,151,948.",
@@ -896,8 +916,23 @@
   "lat": 36.865588,
   "lon": -94.38253,
   "approx": false,
-  "match": "pool management",
+  "match": "pool management|municipal pool",
   "events": [
+   {
+    "date": "2023-03-14",
+    "text": "Repairs and repainting approved for $127,934.55.",
+    "kind": "vote"
+   },
+   {
+    "date": "2023-07-12",
+    "text": "New pump approved for $17,235 after the old one stopped working.",
+    "kind": "vote"
+   },
+   {
+    "date": "2023-11-21",
+    "text": "YMCA agreement to run the pool for $45,000 a year, first vote.",
+    "kind": "vote"
+   },
    {
     "date": "2026-12-15",
     "text": "Staff said the YMCA will not renew its contract to run the pool. Council members favored renovating the current pool. Staff said it would be closed in summer 2027 and could reopen in 2028.",
@@ -946,8 +981,18 @@
   "cost": "$747,000",
   "note": "Five hangars built by Marion Company. Oversight is separate, up to $159,600. Grants pay most of the cost.",
   "place": "Neosho Hugh Robinson Airport",
-  "match": "t-hangars|t-hangar (design|contract|construction|engineering)",
+  "match": "t-hangars|t-hangar (design|contract|construction|engineering|change)|airport taxiway",
   "events": [
+   {
+    "date": "2023-02-07",
+    "text": "Contract with Emery Sapp & Sons to build taxiways for the hangars, first vote. The airport had 17 people on a waiting list.",
+    "kind": "vote"
+   },
+   {
+    "date": "2023-12-05",
+    "text": "Council accepted $405,504 more in state money for the taxiway, first vote.",
+    "kind": "vote"
+   },
    {
     "date": "2024-09-03",
     "text": "Council approved applying for a state grant for five hangars, estimated at $690,000.",
@@ -1088,7 +1133,7 @@
   "cost": "$219,690",
   "note": "Branco Enterprises. Original contract $149,800, plus $69,890 of added work. The minutes do not say whether it is finished.",
   "place": "One block off the square",
-  "match": "near the square|ramps, curbs|downtown sidewalk",
+  "match": "near the square|ramps, curbs|downtown sidewalk(?!s for)",
   "events": [
    {
     "date": "2025-06-17",
@@ -1122,6 +1167,44 @@
     "date": "2025-10-21",
     "text": "Sapp Design hired, first vote.",
     "kind": "vote"
+   }
+  ]
+ },
+ {
+  "slug": "stratford-freeman",
+  "name": "Stratford and Freeman Flood Project",
+  "step": 3,
+  "status": "Contract approved",
+  "topic": "Stormwater",
+  "cost": "$2,031,764.10",
+  "note": "Jeff Asbell Excavating. Original contract $1,915,659.59, plus change orders of $100,653.25 and $15,451.26. A state grant helps pay for it. The minutes do not say whether it is finished.",
+  "place": "Stratford Place and Freeman Road",
+  "match": "stratford and freeman",
+  "events": [
+   {
+    "date": "2023-03-07",
+    "kind": "vote",
+    "text": "Right-of-way on East McKinney Street approved."
+   },
+   {
+    "date": "2023-12-19",
+    "kind": "vote",
+    "text": "Jeff Asbell Excavating’s low bid of $1,915,659.59 approved."
+   },
+   {
+    "date": "2024-01-16",
+    "kind": "report",
+    "text": "Staff said bids were about $200,000 under budget and asked to use the money to extend the work."
+   },
+   {
+    "date": "2024-05-07",
+    "kind": "vote",
+    "text": "The work was extended 193 feet to Boyd Street for $100,653.25."
+   },
+   {
+    "date": "2024-08-20",
+    "kind": "vote",
+    "text": "A $15,451.26 change order passed its first vote."
    }
   ]
  }
