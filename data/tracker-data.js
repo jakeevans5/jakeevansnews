@@ -1,4 +1,5 @@
 /* NEOSHO TRACKER DATA
+   Meetings: ["session type", "city document number"], or a third item with the path to a PDF in /records.
    To update: add the new meeting to "meetings", then add one row per decision to "votes".
    Vote row: [date, bill/item, plain-English title, topic, amount or null, money type, result, yes, no, abstain, note]
    Money type: "out" = city spending, "in" = money coming to the city, "" = not counted as money
@@ -6,7 +7,7 @@
    Project steps: [date, what happened]. Add "report" as a third item when there was no council vote. */
 window.TRACKER = {
   updated: "December 23, 2026",
-  through: "October 6, 2026",
+  through: "December 1, 2026",
   meetings: {
     "2026-04-21": ["Regular session", "753269746"], "2026-04-24": ["Special session", "753269743"],
     "2026-05-05": ["Regular session", "753269742"], "2026-05-06": ["Closed session meeting", "753269741"],
@@ -15,7 +16,12 @@ window.TRACKER = {
     "2026-07-21": ["Regular session", "753279981"], "2026-07-28": ["Special session", "753279980"],
     "2026-08-04": ["Regular session", "753299895"], "2026-08-18": ["Regular session", "753299897"],
     "2026-09-01": ["Regular session", "753299898"], "2026-09-08": ["Special session", "753299894"],
-    "2026-10-06": ["Regular session", "753299896"]
+    "2026-10-06": ["Regular session", "753299896"],
+    "2026-10-20": ["Regular session, copy from the agenda packet", "", "/records/2026-10-20-minutes.pdf"],
+    "2026-10-27": ["Special session, copy from the agenda packet", "", "/records/2026-10-27-minutes.pdf"],
+    "2026-11-03": ["Regular session, copy from the agenda packet", "", "/records/2026-11-03-minutes.pdf"],
+    "2026-11-17": ["Regular session, copy from the agenda packet", "", "/records/2026-11-17-minutes.pdf"],
+    "2026-12-01": ["Regular session, unsigned draft from the agenda packet", "", "/records/2026-12-01-minutes.pdf"]
   },
   votes: [
     ["2026-04-21","Bill 2026-21","Crosslines Ministries real estate agreement (Restoration Life Center)","Property",null,"","Failed",3,4,0,""],
@@ -138,25 +144,70 @@ window.TRACKER = {
     ["2026-10-06","Bill 2026-67","Sell about 8.1 acres on Fairground Road to Moser Endeavors","Property",125000,"in","Passed",6,0,0,""],
     ["2026-10-06","Bills 2026-68 to 71","Stormwater easements and small land transfers near Coler Street","Stormwater",null,"","Passed",6,0,0,"Four votes, all 6-0."],
     ["2026-10-06","Bill 2026-72","Ratify the asset transfer letter with Missouri-American Water","Utilities",null,"","Passed",6,0,0,""],
-    ["2026-10-06","Res. 2026-41","Write off old unpaid utility accounts","Finance",185740.75,"","Passed",6,0,0,"Unpaid bills from past years, not new spending."]
+    ["2026-10-06","Res. 2026-41","Write off old unpaid utility accounts","Finance",185740.75,"","Passed",6,0,0,"Unpaid bills from past years, not new spending."],
+    ["2026-10-20","Bill 2026-67","Fairground Road property sale to Moser Endeavors (second vote)","Property",125000,"","Passed",7,0,0,"Follows the October 6 vote. Amended so the mayor or city manager can sign the closing documents."],
+    ["2026-10-20","Bid","Morse Park concession and pavilion roofs: Mayberry Construction","Parks",19172.37,"out","Passed",7,0,0,"Low bid of six. Contract approved as Res. 2026-46."],
+    ["2026-10-20","Bid","Parks Department 96-inch mower: Swartz Tractor","Parks",34201,"out","Passed",7,0,0,"The other bid was $32,655. Staff cited local service and support. Budget was $43,000."],
+    ["2026-10-20","Bill 2026-73","Water and sewer extensions west of Interstate 49, with Missouri-American Water","Utilities",2000000,"out","Passed",7,0,0,"Not-to-exceed city contribution. Covers the Highway 86, Norway Road and Highway 60 corridors."],
+    ["2026-10-20","Bill 2026-74","Rocketdyne Park and clubhouse contract: R.E. Smith Construction","Parks",3424000,"","Passed",7,0,0,"Follows the October 6 bid approval."],
+    ["2026-10-20","Bill 2026-75","On-call concrete contract: Marion Company","Streets",null,"","Passed",7,0,0,"Priced per unit. Repairs are due within 10 calendar days of a request."],
+    ["2026-10-20","Bill 2026-77","Celebrate Neosho 2027 fireworks contract: J&M Displays","Events",25500,"","Passed",7,0,0,"Follows the October 6 bid approval."],
+    ["2026-10-20","Bill 2026-78","Remove sewer connection fees from the plumbing code","Utilities",null,"","Passed",7,0,0,""],
+    ["2026-10-20","Res. 2026-42","Morse Park Trail lighting contract: Henson Electric","Parks",25548,"","Passed",7,0,0,"Follows the October 6 bid approval."],
+    ["2026-10-20","Res. 2026-43","Parks fencing contract: Stafford Fencing","Parks",45500,"","Passed",7,0,0,"Follows the October 6 bid approval."],
+    ["2026-10-20","Res. 2026-44","Senior Center storage building contract: Marion Company","Facilities",82950,"","Passed",7,0,0,"Follows the October 6 bid approval."],
+    ["2026-10-20","Res. 2026-45","Join a regional police special response team","Public safety",null,"","Passed",7,0,0,"With the McDonald County Sheriff's Office and Seneca Police Department."],
+    ["2026-10-20","Res. 2026-47","Appointment to the Big Spring community improvement district board","Council",null,"","Passed",7,0,0,""],
+    ["2026-10-20","Agreement","Training cost repayment agreement for new police officers","Public safety",null,"","Passed",7,0,0,"Applies to trainees who leave within 60 months."],
+    ["2026-10-20","Letter","Support the Housing Authority's plan to convert 80 public housing units to project-based vouchers","Development",null,"","Passed",7,0,0,""],
+    ["2026-10-27","Bill 2026-76","LensLock body cameras and evidence software","Public safety",88094,"out","Passed",7,0,0,"Five-year total: $18,000 the first year, then $17,523.50 a year."],
+    ["2026-10-27","Bill 2026-79","LensLock report-writing software","Public safety",8580,"out","Passed",7,0,0,"Per year, for 13 users. Officers must review and approve every report."],
+    ["2026-11-03","Bids","Sell three used city vehicles","Property",5530,"in","Passed",7,0,0,"Sold for $1,280, $3,500 and $750."],
+    ["2026-11-03","Purchase","2024 John Deere 444 loader: Murphy Tractor","Streets",163000,"out","Passed",7,0,0,"Staff asked council to waive competitive bidding."],
+    ["2026-11-03","Bill 2026-80","Apply the half-cent public safety sales tax to home utilities","Finance",null,"","Passed",7,0,0,"Voters approved the tax in 2020. Brings the total city tax on home utilities to 1.5%."],
+    ["2026-11-03","Bill 2026-81","Surplus a Public Works tractor and a 2021 police Durango","Property",null,"","Passed",7,0,0,"The tractor has a $20,000 trade-in value. The Durango goes to sealed bids."],
+    ["2026-11-03","Bill 2026-82","Ban kratom and 7-OH sales (first vote)","Public safety",null,"","Passed",7,0,0,""],
+    ["2026-11-03","Bill 2026-83","Meeting software: Diligent","Council",8500,"out","Passed",7,0,0,"Per year. Replaces CivicClerk."],
+    ["2026-11-03","Bill 2026-84","Rocketdyne Park inclusive playground, Phase 1","Parks",548172.86,"out","Passed",7,0,0,"Not-to-exceed amount for equipment and installation."],
+    ["2026-11-17","Bill 2026-82","Ban kratom and 7-OH sales (second vote)","Public safety",null,"","Passed",7,0,0,""],
+    ["2026-11-17","Bid","Breathing air unit for the Fire Department: Sentinel Emergency Solutions","Public safety",62294.58,"out","Passed",7,0,0,"Only one of five bids met the specifications. Under budget."],
+    ["2026-11-17","Bid","29 sets of firefighter protective gear: Sentinel Emergency Solutions","Public safety",154111.07,"out","Passed",7,0,0,"Low bid of two. Under budget."],
+    ["2026-11-17","Purchase","15 Motorola radios for Public Works","Facilities",68773.11,"out","Passed",7,0,0,"Cooperative contract price."],
+    ["2026-11-17","Bill 2026-85","Permanent utility easement for Spire","Utilities",null,"","Passed",7,0,0,""],
+    ["2026-11-17","Res. 2026-48","Cybersecurity incident response plan","Council",null,"","Passed",7,0,0,"The plan itself is a closed record under state law."],
+    ["2026-11-17","Res. 2026-49","Letter of intent so Spire can move gas lines for the Public Safety Center","Public safety",null,"","Passed",7,0,0,"Spire does the work at no cost to the city."],
+    ["2026-12-01","Bill 2026-86","Year-end amendment to the FY2026 budget","Finance",null,"","Passed",7,0,0,"The fund-by-fund amounts are in the minutes."],
+    ["2026-12-01","Bill 2026-88","License requirements for electricians, plumbers, HVAC and renewable energy work","Development",null,"","Passed",7,0,0,""],
+    ["2026-12-01","Bill 2026-89","Annex Norway Road right-of-way to about 960 feet west of Interstate 49","Zoning",null,"","Passed",7,0,0,"Lets utilities extend west of the interstate."],
+    ["2026-12-01","Bill 2026-90","Annex property near Norway Road and Interstate 49","Zoning",null,"","Passed",7,0,0,""],
+    ["2026-12-01","Bill 2026-91","Rezone the same property from R-1 to agricultural","Zoning",null,"","Passed",7,0,0,""],
+    ["2026-12-01","Bill 2026-92","Buy part of 518 W. Adams Street for a future road","Streets",50000,"out","Passed",7,0,0,"For a road from Summit Street to Grant Street."],
+    ["2026-12-01","Res. 2026-50","Extend the listing agreement for Doniphan Drive property","Property",null,"","Passed",7,0,0,""],
+    ["2026-12-01","Res. 2026-51","Morse Park culvert engineering: Allgeier, Martin & Associates","Parks",56000,"out","Passed",7,0,0,"Not-to-exceed amount. Staff said the project will need a budget amendment."],
+    ["2026-12-01","Endorsement","Support a nonprofit's request for 150 federal blankets for people experiencing homelessness","Council",null,"","Passed",7,0,0,""],
+    ["2026-12-01","Study","Fire Station No. 2 expansion study: BKV Group","Public safety",5000,"out","Passed",7,0,0,"Planning study only. Paid from public safety funds."]
   ],
   projects: [
-    ["Public Safety Center","Price approved","Public safety","$14,580,032","Maximum construction price, Branco Enterprises",[["2026-05-05","Staff planned to bid the project at the end of June and was seeking an interim loan until the utility sale closed.","report"],["2026-07-07","Police and fire chiefs presented the building plans.","report"],["2026-09-08","Council approved the guaranteed maximum price, 7-0."]]],
-    ["Rocketdyne Park and Clubhouse","Bid approved","Parks","$3,424,000","RE Smith Construction. The splash pad and playground are extra, estimated at up to $1,133,200.",[["2026-07-07","Inclusive playground concept presented.","report"],["2026-08-04","Council approved a grant application for the splash pad, with a 50% city match."],["2026-10-06","Council approved the low bid of six, 7-0."]]],
-    ["Water and Sewer System Sale","Wrapping up","Utilities","","Buyer: Missouri-American Water. The sale was approved in August 2025.",[["2026-05-05","Rate increases put on hold pending the sale.","report"],["2026-07-07","Water tank contract ended; the buyer takes over maintenance."],["2026-08-18","City water and sewer code rewritten, effective October 1."],["2026-09-01","Council voted to close the Water and Sewer Fund and settle the remaining transfers."],["2026-10-06","Asset transfer letter ratified."]]],
+    ["Public Safety Center","Under construction","Public safety","$14,580,032","Maximum construction price, Branco Enterprises",[["2026-05-05","Staff planned to bid the project at the end of June and was seeking an interim loan until the utility sale closed.","report"],["2026-07-07","Police and fire chiefs presented the building plans.","report"],["2026-09-08","Council approved the guaranteed maximum price, 7-0."],["2026-11-17","Letter of intent approved so Spire can move gas lines. Staff said work could continue four to five weeks before the gas main got in the way."]]],
+    ["Rocketdyne Park and Clubhouse","Contracts approved","Parks","$3,972,172.86","Park and clubhouse $3,424,000 and playground $548,172.86. The splash pad is extra, estimated at $481,330 to $553,200.",[["2026-07-07","Inclusive playground concept presented.","report"],["2026-08-04","Council approved a grant application for the splash pad, with a 50% city match."],["2026-10-06","Council approved the low bid of six, 7-0."],["2026-10-20","Construction contract approved, 7-0."],["2026-11-03","Phase 1 playground agreement approved, 7-0."]]],
+    ["Water and Sewer System Sale","Sold","Utilities","","Buyer: Missouri-American Water. The sale was approved in August 2025.",[["2026-05-05","Rate increases put on hold pending the sale.","report"],["2026-07-07","Water tank contract ended; the buyer takes over maintenance."],["2026-08-18","City water and sewer code rewritten, effective October 1."],["2026-09-01","Council voted to close the Water and Sewer Fund and settle the remaining transfers."],["2026-10-06","Asset transfer letter ratified."]]],
     ["Daugherty Road Detention Basin","In engineering","Stormwater","Up to $177,000","Engineering by Allgeier, Martin & Associates. The city also receives donated land and $100,000.",[["2026-06-02","Council backed bringing a contract forward after the owner offered land and funding.","report"],["2026-07-07","Letter of intent approved."],["2026-08-18","Donation agreement and engineering contract approved."]]],
     ["McCord Street and Lower School Branch Drainage","Seeking grant","Stormwater","$1,222,597","Estimate: $581,747 from the city and $640,850 in grant funds.",[["2026-07-21","Council approved seeking a Community Development Block Grant."]]],
     ["2026 Street Overlay and Surfacing","Contracts approved","Streets","$491,759.98","Overlay $204,241.10, micro-surfacing $241,518.88 and restriping $46,000.",[["2026-05-19","Overlay and micro-surfacing bids approved."],["2026-06-02","Contracts approved for about 1.1 miles of overlay and 3.2 miles of micro-surfacing."],["2026-09-01","Restriping of the square and Industrial Drive approved."]]],
     ["Highway 59 Project","Change order approved","Streets","About $824,307","Revised contract total, Blevins Asphalt.",[["2026-07-07","Change Order No. 1 added $31,156.73."]]],
-    ["Morse Park Trail","Bids approved","Parks","$45,308","Sidewalk connection $19,760 and Phase 4 lighting $25,548.",[["2026-07-07","Staff reported on a bridge washout.","report"],["2026-08-04","Residents asked for the storm-damaged trail bridge to be replaced.","report"],["2026-08-18","Sidewalk connection bid approved."],["2026-10-06","Phase 4 trail lighting approved."]]],
+    ["Morse Park Trail Improvements","Contracts approved","Parks","$45,308","Sidewalk connection $19,760 and Phase 4 lighting $25,548.",[["2026-08-18","Sidewalk connection bid approved."],["2026-09-01","Sidewalk contract approved."],["2026-10-06","Phase 4 trail lighting bid approved."],["2026-10-20","Lighting contract approved."]]],
     ["Golf Course Irrigation Well","Contract approved","Parks","$134,818.23","Summers Well Drilling",[["2026-07-21","Bid approved."],["2026-08-04","Contract approved."]]],
-    ["Senior Center Storage Building","Bid approved","Facilities","$82,950","Marion Company, including a dumpster enclosure",[["2026-10-06","Bid approved, 7-0."]]],
+    ["Senior Center Storage Building","Contract approved","Facilities","$82,950","Marion Company, including a dumpster enclosure",[["2026-10-06","Bid approved, 7-0."],["2026-10-20","Contract approved, 7-0."]]],
     ["Buffalo Creek Lift Station","No award in minutes","Utilities","","The minutes describe the work as approaching $1 million.",[["2026-06-16","Council accepted the bid tabulation and asked staff to review qualifications before an award."]]],
     ["City Hall Accessible Sidewalk","Contract approved","Facilities","Up to $17,496","Marion Company",[["2026-07-21","Contract approved. Staff said work would not start before October 2026."]]],
     ["Recycle Center Fence","Contract approved","Facilities","Up to $29,225","Stafford Fencing",[["2026-07-21","Bid and contract approved."]]],
     ["LZB Distribution Center","Bonds approved","Development","Up to $18,500,000","Chapter 100 bonds for a private project of about 150,660 square feet. This is not city spending.",[["2026-05-19","First vote passed."],["2026-06-02","Second vote passed."]]],
     ["Data Center Standards","One-year pause","Development","","New applications are paused while staff develops standards.",[["2026-07-07","Public hearing held and one-year pause approved, 6-0."],["2026-10-06","City manager reported that staff is studying other codes.","report"]]],
-    ["Airport Planning","Seeking grant","Airport","","Planning firm: H.W. Lochner",[["2026-06-02","Firm selected."],["2026-08-18","On-call planning agreement approved."],["2026-09-01","Council agreed to apply for a MoDOT aviation grant for the airport master plan.","report"]]]
+    ["Airport Planning","Seeking grant","Airport","","Planning firm: H.W. Lochner",[["2026-06-02","Firm selected."],["2026-08-18","On-call planning agreement approved."],["2026-09-01","Council agreed to apply for a MoDOT aviation grant for the airport master plan.","report"]]],
+    ["Morse Park Trail Culvert Replacement","In engineering","Parks","Up to $56,000","Engineering only. June flooding washed out the crossing. Staff is seeking FEMA and insurance recovery.",[["2026-07-07","Staff reported on the washout.","report"],["2026-08-04","Residents asked for the crossing to be replaced.","report"],["2026-12-01","Engineering contract approved, 7-0. Staff said construction must be bid and will need a budget amendment."]]],
+    ["Utility Extensions West of Interstate 49","Agreement approved","Utilities","Up to $2,000,000","City contribution to water and sewer lines built with Missouri-American Water.",[["2026-10-20","Agreement approved, 7-0."],["2026-12-01","Norway Road right-of-way annexed so utilities can extend west."]]],
+    ["Summit Street to Grant Street Road","Buying land","Streets","$50,000","Land purchase for a future road extension.",[["2026-12-01","Purchase of part of 518 W. Adams Street approved, 7-0."]]],
+    ["Fire Station No. 2 Expansion","Study approved","Public safety","$5,000","Planning study by BKV Group. It does not authorize design or construction.",[["2026-12-01","Study approved, 7-0."]]]
   ],
   audit: {
     label: "Fiscal year ended September 30, 2025",

@@ -2,7 +2,7 @@
   var T = window.TRACKER, $ = function (id) { return document.getElementById(id); };
   var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   function day(d) { var p = d.split("-"); return MON[p[1] - 1] + " " + (+p[2]) + ", " + p[0]; }
-  function src(d) { return "https://ecode360.com/NE3370/document/" + T.meetings[d][1] + ".pdf"; }
+  function src(d) { var m = T.meetings[d]; return m[2] || "https://ecode360.com/NE3370/document/" + m[1] + ".pdf"; }
   function money(n) { return "$" + n.toLocaleString("en-US", { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
   function link(d) { return '<a href="' + src(d) + '" target="_blank" rel="noopener">' + day(d) + ' minutes</a>'; }
@@ -75,7 +75,7 @@
 
   // Records
   $("r-list").innerHTML = Object.keys(T.meetings).sort().reverse().map(function (d) { return '<li>' + link(d) + ' <span class="trk-note">' + T.meetings[d][0] + '</span></li>'; }).join("");
-  $("trk-asof").textContent = "Covers posted council minutes from April 21 through " + T.through + ". Last updated " + T.updated + ".";
+  $("trk-asof").textContent = "Covers council minutes from April 21 through " + T.through + ". Last updated " + T.updated + ".";
 
   // Tabs
   var names = ["projects", "money", "votes", "records"];
