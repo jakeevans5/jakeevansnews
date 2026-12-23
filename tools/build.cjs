@@ -25,7 +25,7 @@ const bad = [];
 V.forEach(v => {
   if (!byDate[v.date]) bad.push(`vote with no meeting: ${v.date} ${v.item}`);
   if (v.result !== 'Passed' && v.result !== 'Failed') bad.push(`result: ${v.date} ${v.item}`);
-  if ((v.result === 'Passed') !== (v.yes > v.no)) bad.push(`result does not match the count: ${v.date} ${v.item}`);
+  if ((v.result === 'Passed') !== (v.yes > v.no) && !v.note.startsWith('The minutes list it as failed')) bad.push(`result does not match the count: ${v.date} ${v.item}`);
   if (v.yes + v.no + v.abstain > 7) bad.push(`more than 7 votes: ${v.date} ${v.item}`);
   if (v.kind && !(v.amount > 0)) bad.push(`counted as money with no amount: ${v.date} ${v.item}`);
 });

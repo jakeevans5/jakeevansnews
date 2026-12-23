@@ -15,6 +15,21 @@
   "match": "public safety center|move gas lines",
   "events": [
    {
+    "date": "2024-01-16",
+    "text": "Council approved buying land from Haas Warehousing for the site.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-02-20",
+    "text": "Council approved buying 303 North Wood Street for the site.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-06-18",
+    "text": "Council approved buying 301 North Wood Street for up to $145,000. A committee picked Police Facility Design Group from nine firms.",
+    "kind": "vote"
+   },
+   {
     "date": "2025-04-15",
     "text": "Police Facility Design Group approved as architect, first vote.",
     "kind": "vote"
@@ -81,8 +96,28 @@
   "lat": 36.850667,
   "lon": -94.394029,
   "approx": false,
-  "match": "rocketdyne|aquatic and park",
+  "match": "rocketdyne|aquatic and park|aquatic center",
   "events": [
+   {
+    "date": "2024-02-06",
+    "text": "Staff showed early plans for a water park, and council agreed to move forward with the idea.",
+    "kind": "report"
+   },
+   {
+    "date": "2024-10-15",
+    "text": "Water’s Edge Aquatic Design was picked to draw up ideas and cost estimates.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-10-22",
+    "text": "Design agreement got its final vote, 6-0.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-12-17",
+    "text": "Council gave a first vote to a use tax question for the April 2025 ballot to help pay for it.",
+    "kind": "vote"
+   },
    {
     "date": "2025-03-18",
     "text": "Supporters of Proposition A, a use tax, said it would pay for an aquatic center, pickleball courts, a playground and golf course work.",
@@ -161,8 +196,28 @@
   "cost": "$4,802,174.97",
   "note": "Contract total in October 2025, Jeff Asbell Excavating. A February 2026 change order added $42,360.40. Mostly federal grant money.",
   "place": "Lincoln, Coler and Adams streets to Brook Street",
-  "match": "lower school branch (stormwater|flood)|high school branch|coler street|arpa stormwater",
+  "match": "lower school branch|high school branch|hatchery branch|coler street|arpa stormwater",
   "events": [
+   {
+    "date": "2024-04-16",
+    "text": "Parts of North Lincoln and West Adams streets were cleared to close for the work, first votes.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-07-02",
+    "text": "Council approved buying five properties for the related Hatchery Branch work.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-11-19",
+    "text": "Jeff Asbell Excavating’s low bid of $2,632,444.98 approved for the Hatchery Branch and Lower School Branch.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-12-03",
+    "text": "Contract passed its first vote, 7-0.",
+    "kind": "vote"
+   },
    {
     "date": "2025-01-07",
     "text": "Engineering limit set at $1,194,500, together with the Hatchery Branch work.",
@@ -330,6 +385,11 @@
   "match": "ponds? (h-7|project)|waldo hatler",
   "events": [
    {
+    "date": "2024-12-17",
+    "text": "Council approved applying for up to $2,072,084.23 in grant money.",
+    "kind": "vote"
+   },
+   {
     "date": "2025-04-22",
     "text": "Council approved applying for a grant.",
     "kind": "vote"
@@ -412,7 +472,7 @@
   "status": "Change order approved",
   "topic": "Streets",
   "cost": "About $824,307",
-  "note": "Revised contract total, Blevins Asphalt. Oversight by Allgeier, Martin & Associates is separate, up to $88,000. Oversight by Allgeier, Martin & Associates is separate, up to $88,000.",
+  "note": "Revised contract total, Blevins Asphalt. Oversight by Allgeier, Martin & Associates is separate, up to $88,000.",
   "budget": "",
   "place": "",
   "lat": null,
@@ -420,6 +480,11 @@
   "approx": false,
   "match": "highway 59",
   "events": [
+   {
+    "date": "2024-07-16",
+    "text": "Engineering by Allgeier, Martin & Associates approved for up to $125,000, first vote. Plans included three right-turn lanes.",
+    "kind": "vote"
+   },
    {
     "date": "2025-10-07",
     "text": "Blevins Asphalt bid and contract approved for up to $793,150.32.",
@@ -558,6 +623,11 @@
   "approx": false,
   "match": "buffalo creek",
   "events": [
+   {
+    "date": "2024-11-05",
+    "text": "Council approved applying for a state grant. The cost was estimated at $1,151,948.",
+    "kind": "vote"
+   },
    {
     "date": "2025-04-22",
     "text": "Council approved applying for a grant.",
@@ -876,8 +946,18 @@
   "cost": "$747,000",
   "note": "Five hangars built by Marion Company. Oversight is separate, up to $159,600. Grants pay most of the cost.",
   "place": "Neosho Hugh Robinson Airport",
-  "match": "t-hangars|t-hangar (design|contract|construction)",
+  "match": "t-hangars|t-hangar (design|contract|construction|engineering)",
   "events": [
+   {
+    "date": "2024-09-03",
+    "text": "Council approved applying for a state grant for five hangars, estimated at $690,000.",
+    "kind": "vote"
+   },
+   {
+    "date": "2024-11-05",
+    "text": "Engineering by H.W. Lochner approved, first vote. The grant pays 90%.",
+    "kind": "vote"
+   },
    {
     "date": "2025-01-07",
     "text": "State grant agreement for design approved.",
@@ -944,6 +1024,11 @@
   "place": "Scenic Park",
   "match": "scenic park (parking|rubber|playground|pavilion)",
   "events": [
+   {
+    "date": "2024-10-01",
+    "text": "Council approved applying for a grant for parking, sidewalks, bathrooms and a pavilion. The cost was estimated at $225,000.",
+    "kind": "vote"
+   },
    {
     "date": "2025-04-22",
     "text": "The city did not get a grant but planned to start with its own money.",
