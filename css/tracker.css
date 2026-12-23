@@ -31,4 +31,4 @@
 .trk [hidden] { display: none; }
 .trk button:focus-visible, .trk summary:focus-visible, .trk a:focus-visible, .trk input:focus-visible, .trk select:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 .trk-records li { margin: 10px 0; }
-@media (max-width: 560px) { .trk .trk-funds thead th { white-space: normal; } .trk .trk-funds td { letter-spacing: -0.02em; } .trk th, .trk td { padding: 9px 8px; } .trk .trk-funds { font-size: 13px; } .trk .trk-funds th, .trk .trk-funds td { font-size: 13px; padding: 9px 5px; } }
+@media (max-width: 560px) { .trk .trk-funds thead th { white-space: normal; } .trk .trk-funds td { letter-spacing: -0.02em; } .trk th, .trk td { padding: 9px 8px; } .trk .trk-funds { font-size: 13px; } .trk .trk-funds th, .trk .trk-funds td { font-size: 12.5px; padding: 9px 3px; } }
