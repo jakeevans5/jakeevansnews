@@ -94,13 +94,13 @@
   // Vote filters
   var vq = $("#v-q");
   if (vq) {
-    var rows = $$("#v-list .vt"), topic = $("#v-topic"), res = $("#v-res");
+    var rows = $$("#v-list .vt"), topic = $("#v-topic"), res = $("#v-res"), yr = $("#v-year");
     var filter = function () {
       var q = vq.value.toLowerCase().trim(), n = 0;
-      rows.forEach(function (r) { var ok = (!q || r.textContent.toLowerCase().indexOf(q) > -1) && (!topic.value || r.dataset.topic === topic.value) && (!res.value || r.dataset.res.split(" ").indexOf(res.value) > -1); r.hidden = !ok; if (ok) n++; });
+      rows.forEach(function (r) { var ok = (!q || r.textContent.toLowerCase().indexOf(q) > -1) && (!yr.value || r.dataset.y === yr.value) && (!topic.value || r.dataset.topic === topic.value) && (!res.value || r.dataset.res.split(" ").indexOf(res.value) > -1); r.hidden = !ok; if (ok) n++; });
       $("#v-count").textContent = n === rows.length ? "Showing all " + n + " entries." : n ? "Showing " + n + " of " + rows.length + " entries." : "No entries match. Try a different word or topic.";
     };
-    [vq, topic, res].forEach(function (x) { x.addEventListener("input", filter); }); filter();
+    [vq, topic, res, yr].forEach(function (x) { x.addEventListener("input", filter); }); filter();
   }
 
   // Property tax estimate

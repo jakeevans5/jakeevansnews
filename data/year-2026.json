@@ -1,0 +1,99 @@
+{
+ "stories": [
+  {
+   "date": "2026-04-21",
+   "title": "Council elected a new mayor and turned down a property deal",
+   "text": "Tom Workman became mayor and Carl Cobb mayor pro tem. The same night, a real estate agreement with Neosho Crosslines Ministries for a proposed Restoration Life Center failed 3-4."
+  },
+  {
+   "date": "2026-06-02",
+   "title": "Bonds were approved for a La-Z-Boy distribution center",
+   "text": "Council approved up to $18.5 million in bonds for the company’s project on Doniphan Drive. This is not city spending.",
+   "url": "/projects/lzb-distribution-center/",
+   "link": "Read more"
+  },
+  {
+   "date": "2026-07-07",
+   "title": "Data centers were put on hold for a year",
+   "text": "Council paused new applications while staff writes standards.",
+   "url": "/projects/data-center-standards/",
+   "link": "Read more"
+  },
+  {
+   "date": "2026-08-18",
+   "title": "The property tax rate went up",
+   "text": "The city rate is now $0.3956 per $100 of assessed value, up from $0.3356. The FY2027 budget passed the same night, 7-0.",
+   "url": "/money/#tax",
+   "link": "Estimate what you pay"
+  },
+  {
+   "date": "2026-09-01",
+   "title": "The water and sewer system was sold",
+   "text": "Missouri-American Water bought the system for $34.5 million. Council closed the Water and Sewer Fund, and city cash went from $29.3 million at the end of August to $60.6 million at the end of September.",
+   "url": "/money/#sale",
+   "link": "Where the money is set aside"
+  },
+  {
+   "date": "2026-09-08",
+   "title": "The Public Safety Center got underway",
+   "text": "The city broke ground on August 26 on a new home for police and fire. Council then approved a maximum price of about $14.6 million with Branco Enterprises.",
+   "url": "/projects/public-safety-center/",
+   "link": "Follow the project"
+  },
+  {
+   "date": "2026-10-20",
+   "title": "Rocketdyne Park went from plan to construction",
+   "text": "Council approved $3,424,000 for the park and golf clubhouse in October and $548,172.86 for an all-abilities playground in November.",
+   "url": "/projects/rocketdyne-park/",
+   "link": "Follow the project"
+  },
+  {
+   "date": "2026-10-20",
+   "title": "Water and sewer lines will reach west of Interstate 49",
+   "text": "The city will pay up to $2 million toward lines built with Missouri-American Water.",
+   "url": "/projects/utilities-west-of-i-49/",
+   "link": "Follow the project"
+  },
+  {
+   "date": "2026-11-17",
+   "title": "Kratom and 7-OH sales were banned",
+   "text": "The ban passed its second vote in November."
+  }
+ ],
+ "watch": [
+  [
+   "The city pool",
+   "Staff said it would stay closed in summer 2027 and could reopen in 2028. Council has not voted on the renovation, estimated at $1.9 to $2.2 million.",
+   "/projects/municipal-pool/"
+  ],
+  [
+   "The Public Safety Center",
+   "Construction continues. The budget plans for completion in January 2028.",
+   "/projects/public-safety-center/"
+  ],
+  [
+   "The April 6 election",
+   "The council seat Bret Smith was appointed to in August is up on April 6, 2027.",
+   "/meetings/2026-08-04/"
+  ],
+  [
+   "Data center rules",
+   "The one-year pause was approved July 7, 2026. Staff has been studying what other cities do.",
+   "/projects/data-center-standards/"
+  ],
+  [
+   "Rocketdyne Park hours",
+   "Council favored closing the park from 10 p.m. to 6 a.m. An ordinance still has to come back for a vote.",
+   "/projects/rocketdyne-park/"
+  ],
+  [
+   "Morse Park trail crossing",
+   "The washed-out crossing is being designed. Construction still has to be bid and funded.",
+   "/projects/morse-park-culvert/"
+  ]
+ ],
+ "short": {
+  "Public Safety Center guaranteed maximum price: Branco Enterprises": "Public Safety Center: Branco Enterprises",
+  "Water and sewer extensions west of Interstate 49, with Missouri-American Water": "Water and sewer lines west of Interstate 49"
+ }
+}

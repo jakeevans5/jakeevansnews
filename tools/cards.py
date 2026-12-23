@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 OUT = 'assets/images/share'; os.makedirs(OUT, exist_ok=True)
 MON = 'January February March April May June July August September October November December'.split()
 day = lambda d: f"{MON[int(d[5:7])-1]} {int(d[8:])}, {d[:4]}"
-jobs = {'home': ('See what your Neosho city government is doing', 'Votes, projects and spending in plain English')}
+jobs = {'2026': ('Neosho’s 2026 in review', 'The biggest votes, projects and spending'), 'home': ('See what your Neosho city government is doing', 'Votes, projects and spending in plain English')}
 for m in json.load(open('data/meetings.json')): jobs[m['date']] = (m['headline'], 'Neosho City Council, ' + day(m['date']))
 for p in json.load(open('data/projects.json')): jobs[p['slug']] = (p['name'], p['status'] + ('. ' + p['cost'] if p['cost'] else ''))
 want = sys.argv[1:] or [k for k in jobs if not os.path.exists(f'{OUT}/{k}.jpg')]

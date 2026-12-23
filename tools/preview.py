@@ -2,7 +2,7 @@
 Usage: python3 tools/preview.py OUTPUT_FOLDER   (PDFs and the older guide pages link to the live site)"""
 import os, re, shutil, sys, glob
 out = sys.argv[1]; shutil.rmtree(out, ignore_errors=True); LIVE = 'https://www.jakeevansnews.com'
-new = ['index.html', 'money/index.html', 'votes/index.html', 'about-the-data/index.html', 'projects/index.html', 'meetings/index.html'] + glob.glob('projects/*/index.html') + glob.glob('meetings/*/index.html')
+new = ['index.html', 'money/index.html', 'votes/index.html', 'about-the-data/index.html', 'projects/index.html', 'meetings/index.html', '2026/index.html'] + glob.glob('projects/*/index.html') + glob.glob('meetings/*/index.html')
 guides = [f for f in glob.glob('pages/government-101/*/*.html') if '/css/site.css' in open(f, encoding='utf8').read()]; new += guides
 def link(m, up):
     q, p = m[1], m[2]
