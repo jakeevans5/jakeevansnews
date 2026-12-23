@@ -33,9 +33,9 @@ button, input, select { font: inherit; }
 .sr input { flex: 1; min-width: 0; border: 0; padding: 12px 14px; font-size: 18px; background: none; color: var(--ink); border-radius: 4px; }
 .sr button { border: 0; background: var(--pin); color: #fff; font-weight: 650; padding: 0 22px; min-height: 48px; border-radius: 4px; cursor: pointer; }
 .sr button:hover { background: #9d1243; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
-.chips button { background: none; color: inherit; border: 1px solid currentColor; border-radius: 6px; padding: 8px 14px; min-height: 44px; font-weight: 600; cursor: pointer; }
-.chips button:hover { background: #fff; color: var(--deep); }
+.chips { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 6px; align-items: center; font-size: 15.5px; color: #e3eef1; }
+.chips button { background: none; color: inherit; border: 0; padding: 0; min-height: 44px; font: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer; }
+.chips button:hover { color: #fff; text-decoration-thickness: 2px; }
 .hits { background: #fff; color: var(--ink); border-radius: 6px; margin-top: 8px; box-shadow: 0 14px 34px rgba(16, 37, 45, .3); max-height: 460px; overflow: auto; text-align: left; }
 .sr .hits { position: absolute; left: 0; right: 0; top: 60px; margin: 0; z-index: 30; }
 .hits a { display: block; padding: 12px 18px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--rule); }

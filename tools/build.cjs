@@ -33,7 +33,7 @@ if (new Set(P.map(p => p.slug)).size !== P.length) bad.push('two projects share 
 if (bad.length) { console.error('Fix these first:\n' + bad.join('\n')); process.exit(1); }
 
 /* ---------- shared pieces ---------- */
-const searchForm = (id, label) => `<div class="sr" data-search><form role="search"><input id="${id}" type="search" autocomplete="off" aria-label="${label}" placeholder="Search votes, projects and meetings"><button>Search</button></form><div class="hits" hidden aria-live="polite"></div></div>`;
+const searchForm = (id, label) => `<div class="sr" data-search><form role="search"><input id="${id}" type="search" autocomplete="off" aria-label="${label}" placeholder="Search the site"><button>Search</button></form><div class="hits" hidden aria-live="polite"></div></div>`;
 function page(url, title, desc, body, o = {}) {
   const img = SITE + (o.img || '/assets/images/share/home.jpg');
   const head = header.replace(`href="/${url.split('/')[1]}/"`, m => url === '/' ? m : m + ' aria-current="page"');

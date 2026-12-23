@@ -29,6 +29,7 @@
 .ft :focus-visible { outline-color: #fff; }
 @media (max-width: 860px) {
   .hd { gap: 0 12px; padding-bottom: 4px; }
+  .hd-search, .hd-name { margin-bottom: 10px; }
   .hd-nav { order: 3; width: 100%; font-size: 15.5px; justify-content: space-between; border-top: 1px solid var(--rule); }
   .hd-nav > a, .hd-menu summary { padding: 10px 0; }
 }
