@@ -1,0 +1,196 @@
+/* Builds the site's pages from the files in /data. Run from the repo folder: node tools/build.cjs
+   Edit /data, never the generated pages. Generated: index.html, meetings/, projects/, money/, votes/,
+   about-the-data/, data/search.json, feed.xml, sitemap.xml, 404.html and the old tracker/meetings redirects. */
+const fs = require('fs'), path = require('path');
+const J = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const V = J('data/votes.json'), M = J('data/meetings.json'), P = J('data/projects.json'), B = J('data/budget.json'), S = J('data/site.json');
+const SITE = 'https://www.jakeevansnews.com', MAP = '/assets/images/neosho-map.webp';
+const header = fs.readFileSync('partials/header.html', 'utf8'), footer = fs.readFileSync('partials/footer.html', 'utf8');
+const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const day = d => { const p = d.split('-'); return `${MON[p[1] - 1]} ${+p[2]}, ${p[0]}`; };
+const short = d => { const p = d.split('-'); return `${MON[p[1] - 1].slice(0, 3)} ${+p[2]}`; };
+const usd = n => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const whole = n => '$' + Math.round(n).toLocaleString('en-US');
+const mil = n => '$' + (n / 1e6).toFixed(1) + ' million';
+const sum = (a, i) => a.reduce((s, x) => s + (x[i] || 0), 0);
+const uniq = a => [...new Set(a)].sort();
+const byDate = Object.fromEntries(M.map(m => [m.date, m]));
+const last = M[M.length - 1], pages = [];
+
+/* ---------- checks: stop the build on bad data ---------- */
+const bad = [];
+V.forEach(v => {
+  if (!byDate[v.date]) bad.push(`vote with no meeting: ${v.date} ${v.item}`);
+  if (v.result !== 'Passed' && v.result !== 'Failed') bad.push(`result: ${v.date} ${v.item}`);
+  if ((v.result === 'Passed') !== (v.yes > v.no)) bad.push(`result does not match the count: ${v.date} ${v.item}`);
+  if (v.yes + v.no + v.abstain > 7) bad.push(`more than 7 votes: ${v.date} ${v.item}`);
+  if (v.kind && !(v.amount > 0)) bad.push(`counted as money with no amount: ${v.date} ${v.item}`);
+});
+P.forEach(p => { if (!p.events.length) bad.push('no events: ' + p.name); p.events.forEach(x => { if (!byDate[x.date] && !x.url) bad.push(`event with no source: ${p.name} ${x.date}`); }); });
+M.forEach(m => { if (!m.source || !m.headline || !m.summary.length) bad.push('incomplete meeting: ' + m.date); if (m.source.startsWith('/') && !fs.existsSync('.' + m.source)) bad.push('missing file: ' + m.source); });
+if (new Set(P.map(p => p.slug)).size !== P.length) bad.push('two projects share a web address');
+if (bad.length) { console.error('Fix these first:\n' + bad.join('\n')); process.exit(1); }
+
+/* ---------- shared pieces ---------- */
+const searchForm = (id, label) => `<div class="sr" data-search><form role="search"><input id="${id}" type="search" autocomplete="off" aria-label="${label}" placeholder="Search votes, projects and meetings"><button>Search</button></form><div class="hits" hidden aria-live="polite"></div></div>`;
+function page(url, title, desc, body, o = {}) {
+  const img = SITE + (o.img || '/assets/images/share/home.jpg');
+  const head = header.replace(`href="/${url.split('/')[1]}/"`, m => url === '/' ? m : m + ' aria-current="page"');
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${e(title)}${url === '/' ? '' : ' | Jake Evans News'}</title>
+<meta name="description" content="${e(desc)}">
+<link rel="canonical" href="${SITE}${url}">
+<meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${img}"><meta property="og:url" content="${SITE}${url}"><meta property="og:type" content="${o.type || 'website'}"><meta property="og:site_name" content="Jake Evans News"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="icon" href="/assets/favicons/favicon.ico"><link rel="icon" type="image/svg+xml" href="/assets/favicons/favicon.svg"><link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Neosho council meetings" href="/feed.xml">
+</head>
+<body>
+<div class="w">${head}</div>
+<main id="main">
+${body}
+</main>
+${footer}
+<dialog id="searchbox" aria-label="Search the site"><button class="x" type="button">Close</button>${searchForm('q-all', 'Search the site')}</dialog>
+<script src="/js/site.js"></script>
+</body>
+</html>
+`;
+  const f = '.' + url + (url.endsWith('/') ? 'index.html' : '');
+  fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, html);
+  if (!o.hidden) pages.push([url, o.date || S.updated]);
+}
+const statusText = { official: 'From official minutes', packet: 'From minutes in the agenda packet', unofficial: 'Unofficial until minutes are approved' };
+const status = m => `<span class="st ${m.status === 'unofficial' ? 'un' : 'ok'}">${statusText[m.status]}</span>`;
+const srcName = m => m.status === 'unofficial' ? 'Agenda packet' : 'Minutes';
+const ext = u => /^http|\.pdf/.test(u) ? ' target="_blank" rel="noopener"' : '';
+const mUrl = d => `/meetings/${d}/`;
+const tally = v => `<span class="tl" aria-hidden="true">${'<i></i>'.repeat(v.yes)}${'<i class="n"></i>'.repeat(v.no)}${'<i class="a"></i>'.repeat(v.abstain)}</span>`;
+const count = v => `${v.yes}-${v.no}${v.abstain ? '-' + v.abstain : ''}`;
+const vote = (v, withDate) => `<article class="vt" data-topic="${e(v.topic)}" data-res="${v.result}${v.yes && (v.no || v.abstain) ? ' split' : ''}"><h3>${e(v.title)}</h3><p>${withDate ? `<a href="${mUrl(v.date)}">${day(v.date)}</a>, ` : ''}${e(v.item)}, ${e(v.topic)}</p>${v.amount || v.note ? `<p>${v.amount ? `<strong>${usd(v.amount)}.</strong> ` : ''}${e(v.note)}</p>` : ''}<div class="r ${v.result === 'Failed' ? 'no' : ''}">${v.result} ${count(v)}${tally(v)}</div></article>`;
+const key = `<p class="note key"><span><span class="tl"><i></i></span>Yes</span><span><span class="tl"><i class="n"></i></span>No</span><span><span class="tl"><i class="a"></i></span>Abstained</span></p>`;
+const STEPS = ['Discussion', 'Planning', 'Contract', 'Building', 'Done'];
+const steps = (p, big) => p.step ? `<ol class="steps${big ? ' lg' : ''}" ${big ? '' : `role="img" aria-label="Stage: ${STEPS[p.step - 1]}"`}>${STEPS.map((s, i) => `<li class="${i + 1 < p.step || p.step === 5 ? 'd' : i + 1 === p.step ? 'now' : ''}"${big && i + 1 === p.step ? ' aria-current="step"' : ''}>${s}</li>`).join('')}</ol>` : '';
+const proj = p => `<a class="pj" href="/projects/${p.slug}/"><h3>${e(p.name)}</h3><span class="c">${e(p.cost)}</span><p class="note">${e(p.status)}. ${e(p.note)}</p>${steps(p)}</a>`;
+const R = 6378137, frac = p => { const x = p.lon * Math.PI / 180 * R, y = Math.log(Math.tan(Math.PI / 4 + p.lat * Math.PI / 360)) * R; return [(x + 10513000) / 13360, (4424320 - y) / 12520]; };
+const pins = (list, on = []) => list.filter(p => p.lat).map(p => { const [x, y] = frac(p); if (x < 0 || x > 1 || y < 0 || y > 1) throw Error('off the map: ' + p.name); return `<a class="pin${p.step === 4 ? '' : ' s'}${on.includes(p.slug) ? ' on' : ''}" href="/projects/${p.slug}/" data-x="${x.toFixed(4)}" data-y="${y.toFixed(4)}"><i></i><span>${e(p.name)}</span></a>`; }).join('');
+const map = (cls, x, y, z, list, on, live) => `<div class="map ${cls}${live ? ' live' : ''}" data-x="${x}" data-y="${y}" data-z="${z}"><img src="${MAP}" alt="" width="2100" height="1968"${live || cls === 'heromap' ? '' : ' loading="lazy"'}>${pins(list, on)}${live ? '<div class="zoom"><button type="button" aria-label="Zoom in">+</button><button type="button" aria-label="Zoom out">−</button></div>' : ''}<span class="map-credit">Streets: U.S. Census Bureau</span></div>`;
+const tax = `<div class="tax" data-tax="${B.taxRate}" data-was="${B.taxRatePrior}"><div><label for="home">What is your home worth?</label><div class="f">$<input id="home" type="text" inputmode="numeric" value="150,000"></div><input type="range" min="40000" max="600000" step="5000" value="150000" aria-label="Home value"></div><div><p style="margin:0 0 4px">City of Neosho property tax, per year</p><output for="home">$112.75</output><p data-diff style="margin-top:14px"></p></div></div><p class="note" style="margin-top:22px;max-width:86ch">This is the city’s share only. Your bill also includes schools, the county and others. The math: Missouri taxes homes on <a href="https://stc.mo.gov/definitions/" target="_blank" rel="noopener">19% of market value</a>, and the city rate is $${B.taxRate} per $100 of that. Last year’s rate was $${B.taxRatePrior}. Your county assessor sets the value, so your real bill may differ.</p>`;
+const share = (url, t) => `<div class="share"><a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(SITE + url)}" target="_blank" rel="noopener">Share on Facebook</a><button type="button" data-copy="${SITE + url}">Copy link</button></div>`;
+const nextBox = `<section class="next" data-next="${S.upcoming.date}"><h2>Next council meeting</h2><p class="when">First and third Tuesdays</p><p><strong data-days>7 p.m.</strong><br>Council Chambers, City Hall, 203 E. Main Street</p><p class="note" data-status>${S.upcoming.confirmed ? 'The agenda is posted.' : 'Expected date, based on the usual schedule. The agenda has not been posted here yet.'}</p><div data-items><p style="margin-bottom:6px"><strong>${S.upcoming.confirmed ? 'On the agenda' : 'Likely to come up'}</strong></p><ul>${S.upcoming.items.map(x => `<li>${e(x)}</li>`).join('')}</ul></div></section>`;
+
+/* ---------- money totals ---------- */
+const cap = sum(B.capital, 1), op = sum(B.operating, 1), total = cap + op, spent = sum(B.capital, 2) + sum(B.operating, 2), under = sum(B.capital, 3);
+const stack = `<div class="stack" role="img" aria-label="${mil(spent)} spent, ${mil(under)} under contract, ${mil(total - spent - under)} remaining"><b style="width:${100 * spent / total}%"></b><u style="width:${100 * under / total}%"></u></div><p class="note stk"><span style="--k:#fff">Spent</span><span style="--k:#7fb0c1">Under contract</span><span style="--k:#cfe0e4">Remaining</span></p>`;
+const big3 = `<div class="big"><div><b>${mil(total)}</b>planned for the year</div><div><b>${mil(spent)}</b>spent by ${B.asOf}</div><div><b>${mil(under)}</b>more under contract for big projects</div></div>`;
+
+/* ---------- home ---------- */
+const featured = ['public-safety-center', 'rocketdyne-park', 'municipal-pool', 'utilities-west-of-i-49', 'daugherty-road-basin', 'summit-to-grant-road'].map(s => P.find(p => p.slug === s)).filter(Boolean);
+page('/', 'Jake Evans News: Neosho city government in plain English', 'See what the Neosho City Council decided, what is being built and where the money goes, with links to the public records.', `
+<div class="hero"><div class="hero-t"><h1>See what your Neosho city government is doing</h1><p>Council votes, projects and spending since April 2026, explained in plain English and linked to the public records.</p><div id="search">${searchForm('q', 'Search votes, projects and meetings')}<div class="chips"><span>Try</span>${['pool', 'Rocketdyne', 'police', 'golf', 'property tax'].map(q => `<button type="button" data-q="${q}">${q}</button>`).join('')}</div></div></div>${map('heromap', .53, .29, 1500, P, ['public-safety-center', 'rocketdyne-park', 'municipal-pool'])}</div>
+<div class="w band"><div class="two"><section><h2>${e(last.headline)}</h2><p class="note" style="margin-top:10px">Council meeting, ${day(last.date)}. ${status(last)}</p><ul class="sum">${last.summary.map(x => `<li>${e(x)}</li>`).join('')}</ul><a class="more" href="${mUrl(last.date)}">Read the full recap and votes</a></section>${nextBox.replace('class="next"', 'class="next side"')}</div></div>
+<div class="band deep"><div class="w"><h2>Where the money goes this budget year</h2>${big3}${stack}<p style="margin-top:18px"><a class="more" href="/money/">See the whole budget, line by line</a></p></div></div>
+<div class="w band"><h2>What the city is working on</h2><div class="pjs">${featured.map(proj).join('')}</div><p style="margin-top:20px"><a class="more" href="/projects/">See all ${P.length} projects on the map</a></p></div>
+<div class="band land"><div class="w"><h2 style="margin-bottom:26px">What do you pay the city in property tax?</h2>${tax}</div></div>
+<div class="w band"><div class="who"><img src="/assets/images/jake-evans-cc.png" alt="Jake Evans" width="200" height="200" loading="lazy"><div><h2>Who runs this site</h2><p style="margin-top:12px">I’m Jake Evans. I was elected to the Neosho City Council in April 2026. I started going to council meetings in 2023, and I built this site so more people can follow what their city government does.</p><p><a class="more" href="/pages/about/">More about me</a> &nbsp; <a class="more" href="/pages/government-101/">How Neosho’s government works</a></p></div></div></div>`);
+
+/* ---------- meetings ---------- */
+page('/meetings/', 'Council meetings', 'Plain-English recaps of Neosho City Council meetings, with the votes.', `
+<div class="w top"><h1>Council meetings</h1><p>What happened at each Neosho City Council meeting, in about a minute.</p></div>
+<div class="band land"><div class="w">${nextBox}</div></div>
+<div class="w band">${M.slice().reverse().map(m => { const n = V.filter(v => v.date === m.date).length; return `<a class="mt" href="${mUrl(m.date)}"><time datetime="${m.date}">${day(m.date)}</time><h3>${e(m.headline)}</h3><p class="note">${m.type}. ${n ? n + (n === 1 ? ' decision' : ' decisions') + ' listed' : 'No decisions listed'}</p><span class="st ${m.status === 'unofficial' ? 'un' : 'ok'}">${m.status === 'unofficial' ? 'Unofficial' : ''}</span></a>`; }).join('')}<p class="note" style="border-top:1px solid var(--rule);padding-top:18px">Looking for an earlier meeting? Read the <a href="/pages/meetings/read.html?file=2026-01-20-city-council.md">January 20, 2026 overview</a>, or see <a href="https://ecode360.com/NE3370/documents/Minutes" target="_blank" rel="noopener">all posted minutes</a>.</p></div>`);
+M.forEach((m, i) => {
+  const vs = V.filter(v => v.date === m.date), a = M[i - 1], b = M[i + 1], ps = P.filter(p => p.events.some(x => x.date === m.date)), out = vs.filter(v => v.kind === 'out').reduce((s, v) => s + v.amount, 0);
+  page(mUrl(m.date), m.headline, `Neosho City Council, ${day(m.date)}. ${m.summary[0]}`, `
+<div class="w top"><p style="margin:0 0 10px"><a href="/meetings/">Council meetings</a></p><h1>${e(m.headline)}</h1><p>${m.type}, <time datetime="${m.date}">${day(m.date)}</time></p></div>
+<div class="w" style="padding-bottom:20px"><div class="two"><div><ul class="sum" style="margin-top:0">${m.summary.map(x => `<li>${e(x)}</li>`).join('')}</ul>
+${m.more.length ? `<h2 style="margin:34px 0 6px">Also discussed</h2>${m.more.map(x => `<h3 style="margin:18px 0 4px">${e(x[0])}</h3><p>${e(x[1])}</p>`).join('')}` : ''}
+${m.next.length ? `<h2 style="margin:34px 0 0">What happens next</h2><ul class="sum">${m.next.map(x => `<li>${e(x)}</li>`).join('')}</ul>` : ''}</div>
+<aside class="side"><h3>About this recap</h3><p style="margin:8px 0">${status(m)}</p><p><a href="${m.source}"${ext(m.source)}>${srcName(m)} (PDF)</a></p>${out ? `<p class="note">Spending approved: <strong class="num">${usd(Math.round(out * 100) / 100)}</strong></p>` : ''}${ps.length ? `<h3>Projects in this meeting</h3><ul>${ps.map(p => `<li><a href="/projects/${p.slug}/">${e(p.name)}</a></li>`).join('')}</ul>` : ''}${share(mUrl(m.date))}</aside></div></div>
+${vs.length ? `<div class="w band" style="padding-top:20px"><h2>How council voted</h2>${key}${vs.map(v => vote(v)).join('')}<p class="note" style="border-top:1px solid var(--rule);padding-top:14px">Routine items such as agenda approval, consent agendas, closed-session motions and most board appointments are left out.</p></div>` : ''}
+<div class="w"><nav class="pn" aria-label="Other meetings">${a ? `<a href="${mUrl(a.date)}">Earlier: ${day(a.date)}</a>` : '<span></span>'}${b ? `<a href="${mUrl(b.date)}">Later: ${day(b.date)}</a>` : ''}</nav></div>`, { type: 'article', date: m.date, img: `/assets/images/share/${m.date}.jpg` });
+});
+
+/* ---------- projects ---------- */
+const evDates = P.flatMap(p => p.events.map(x => x.date)).sort(), utc = d => { const q = d.split('-'); return Date.UTC(q[0], q[1] - 1, q[2]); };
+const t0 = Date.UTC(+evDates[0].slice(0, 4), +evDates[0].slice(5, 7) - 1, 1), lastD = evDates[evDates.length - 1], t1 = Date.UTC(+lastD.slice(0, 4), +lastD.slice(5, 7), 1), at = d => (100 * (utc(d) - t0) / (t1 - t0)).toFixed(2);
+let ticks = []; for (let d = new Date(t0); +d < t1; d.setUTCMonth(d.getUTCMonth() + 1)) ticks.push([(100 * (+d - t0) / (t1 - t0)).toFixed(2), MON[d.getUTCMonth()].slice(0, 3)]);
+if (ticks.length > 12) ticks = ticks.filter((x, i) => i % Math.ceil(ticks.length / 12) === 0);
+const groups = [['Being built', p => p.step === 4], ['Contract approved', p => p.step === 3], ['Being planned', p => p.step === 2], ['Under discussion', p => p.step === 1], ['Finished', p => p.step === 5], ['Other things to follow', p => !p.step]];
+const unmapped = P.filter(p => !p.lat && p.step && p.step < 5);
+page('/projects/', 'City projects', `Follow ${P.length} City of Neosho projects on a map, from first discussion to finished.`, `
+<div class="w top"><h1>What the city is building and planning</h1><p>Select a pin to see the cost, the votes and what happens next. Larger pins are under construction.</p></div>
+${map('mapbig', .47, .34, 1500, P, P.filter(p => p.step === 4).map(p => p.slug), true)}
+<div class="w"><p class="note" style="margin-top:12px;max-width:none">Some pins show the general area, not an exact address. Not on the map: ${unmapped.map(p => `<a href="/projects/${p.slug}/">${e(p.name)}</a>`).join(', ')}.</p></div>
+${groups.map(([g, f]) => { const l = P.filter(f); return l.length ? `<div class="w band" style="padding-bottom:0"><h2>${g}</h2><div class="pjs">${l.map(proj).join('')}</div></div>` : ''; }).join('')}
+<div class="band land" style="margin-top:56px"><div class="w"><h2>Council action on each project</h2><p class="note" style="margin-top:10px">Each bar runs from the first to the latest action found in the records since April 2026. It is not a construction schedule. <span class="gt-k"></span>Council vote &nbsp; <span class="gt-k report"></span>Report, discussion or event</p><div class="gt"><div class="gt-row gt-head"><span></span><div class="gt-t">${ticks.map(x => `<span style="left:${x[0]}%">${x[1]}</span>`).join('')}</div></div>${P.map(p => { const f = at(p.events[0].date), l = at(p.events[p.events.length - 1].date); return `<div class="gt-row"><a href="/projects/${p.slug}/">${e(p.name)}</a><div class="gt-t" aria-hidden="true">${ticks.map(x => `<s style="left:${x[0]}%"></s>`).join('')}<b style="left:${f}%;width:${(l - f).toFixed(2)}%"></b>${p.events.map(x => `<i class="${x.kind}" style="left:${at(x.date)}%" title="${short(x.date)}: ${e(x.text)}"></i>`).join('')}</div></div>`; }).join('')}</div></div></div>`);
+P.forEach(p => {
+  const re = new RegExp(p.match, 'i'), vs = V.filter(v => re.test(v.title + ' ' + v.note)).reverse(), url = `/projects/${p.slug}/`;
+  page(url, p.name, `${p.status}. ${p.note}`, `
+<div class="w top"><p style="margin:0 0 10px"><a href="/projects/">City projects</a></p><h1>${e(p.name)}</h1>${p.place ? `<p>${e(p.place)}</p>` : ''}${steps(p, true)}</div>
+<div class="w" style="padding-bottom:20px"><div class="two"><div><p class="note" style="margin:0">${e(p.status)}</p>${p.cost ? `<p class="cost">${e(p.cost)}</p>` : ''}<p>${e(p.note)}</p>${p.budget ? `<p><strong>In the FY2027 budget:</strong> ${e(p.budget)} <a href="${B.pdf}" target="_blank" rel="noopener">See the budget</a></p>` : ''}
+<h2 style="margin-top:34px">What has happened</h2><ol class="hist">${p.events.slice().reverse().map(x => `<li><time datetime="${x.date}">${short(x.date)}</time><div>${e(x.text)} ${x.url ? `<a href="${x.url}" target="_blank" rel="noopener">${e(x.src)}</a>` : `<a href="${mUrl(x.date)}">Meeting recap</a>`}</div></li>`).join('')}</ol></div>
+<aside>${p.lat ? (() => { const [x, y] = frac(p); return map('mapsm', x.toFixed(4), (y - .015).toFixed(4), 2300, [p], [p.slug]) + (p.approx ? '<p class="note" style="margin-top:8px">The pin shows the general area.</p>' : ''); })() : ''}${share(url)}</aside></div></div>
+${vs.length ? `<div class="w band" style="padding-top:20px"><h2>Council votes</h2>${key}${vs.map(v => vote(v, true)).join('')}</div>` : ''}`, { type: 'article', date: p.events[p.events.length - 1].date, img: `/assets/images/share/${p.slug}.jpg` });
+});
+
+/* ---------- money ---------- */
+const bars = (rows, plain) => { const mx = Math.max(...rows.map(r => r[1])); return `<div class="bars${plain ? ' pl' : ''}">${rows.map(r => `<div class="bar"><span>${e(r[0])}</span><div><i style="width:${Math.max(.5, 100 * r[1] / mx)}%">${plain ? '' : `<b style="width:${100 * (r[2] || 0) / r[1]}%"></b><u style="width:${100 * (r[3] || 0) / r[1]}%"></u>`}</i></div><strong class="num">${whole(r[1])}</strong>${plain ? '' : `<small>${r[2] ? whole(r[2]) : 'Nothing'} spent${r[3] ? `, ${whole(r[3])} under contract` : ''}</small>`}</div>`).join('')}</div>`; };
+const bkey = `<p class="note stk" style="margin-top:14px"><span class="k1">Spent</span><span class="k2">Under contract</span><span class="k3">Remaining budget</span></p>`;
+const mrows = k => V.filter(v => v.kind === k).sort((a, b) => b.amount - a.amount).map(v => `<tr><td class="n"><strong>${usd(v.amount)}</strong></td><td>${e(v.title)}${v.note ? `<p class="note">${e(v.note)}</p>` : ''}</td><td><a href="${mUrl(v.date)}">${short(v.date)}</a></td></tr>`);
+const tbl = (k, h) => { const r = mrows(k), head = `<thead><tr><th class="n">${h}</th><th>${k === 'out' ? 'For' : 'From'}</th><th>Meeting</th></tr></thead>`; return `<div class="scroll"><table>${head}<tbody>${r.slice(0, 12).join('')}</tbody></table></div>${r.length > 12 ? `<details class="all"><summary>Show the other ${r.length - 12}</summary><div class="scroll"><table>${head}<tbody>${r.slice(12).join('')}</tbody></table></div></details>` : ''}`; };
+const st = B.salesTax, stN = st.now.length, stNow = st.now.reduce((a, b) => a + b, 0), stWas = st.prior.slice(0, stN).reduce((a, b) => a + b, 0), stMax = Math.max(...st.now, ...st.prior.slice(0, stN)), FY = [9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7, 8];
+const cMax = Math.max(...B.cash.map(c => c[1]));
+page('/money/', 'Where the money goes', `The City of Neosho’s FY2027 budget: ${mil(total)} planned, ${mil(spent)} spent by ${B.asOf}.`, `
+<div class="band deep"><div class="w"><h1>Where the city’s money goes</h1>${big3}${stack}<p class="note" style="margin:18px 0 0;max-width:86ch">Budget year: October 1, 2026 to September 30, 2027. Sources: <a href="${B.pdf}" target="_blank" rel="noopener">adopted budget</a>, pages 12 and 85, and the <a href="${B.statusPdf}" target="_blank" rel="noopener">monthly budget report</a>. Money moved between city funds is counted once, so this total is lower than the one in the budget ordinance.</p></div></div>
+<div class="w"><nav class="jump" aria-label="On this page"><a href="#projects">Big projects</a><a href="#services">City services</a><a href="#income">Income</a><a href="#sale">Utility sale</a><a href="#tax">Property tax</a><a href="#plan">Five-year plan</a><a href="#approved">Approved spending</a><a href="#audit">Audit</a></nav></div>
+<section class="w band" id="projects"><h2>${mil(cap)} for buildings, equipment and other big projects</h2>${bkey}${bars(B.capital)}</section>
+<section class="band land" id="services"><div class="w"><h2>${mil(op)} for everyday city services</h2>${bkey.replace('<span class="k2">Under contract</span>', '')}${bars(B.operating)}</div></section>
+<section class="w band" id="income"><h2>${mil(sum(B.revenue, 1))} in new money expected this year</h2><p style="margin-top:12px">The rest comes from the water and sewer sale and other savings.</p>${bars(B.revenue, true)}
+<h3 style="margin-top:44px">Sales tax is up ${(100 * (stNow / stWas - 1)).toFixed(2)}% so far</h3><p style="margin-top:8px">The city’s 1% sales tax brought in <strong>${whole(stNow)}</strong> from ${MON[FY[0]]} through ${MON[FY[stN - 1]]}, compared with ${whole(stWas)} in the same months a year earlier.</p><div class="pair">${st.now.map((n, i) => `<strong>${MON[FY[i]]}</strong><div><i style="width:${100 * n / stMax}%">2026: ${whole(n)}</i><i class="p" style="width:${100 * st.prior[i] / stMax}%">2025: ${whole(st.prior[i])}</i></div>`).join('')}</div></section>
+<section class="band land" id="sale"><div class="w"><h2>City cash doubled when the water and sewer system sold</h2><p style="margin-top:12px">The city sold its water and sewer system to Missouri-American Water. The 2025 audit listed a negotiated price of <strong>$34,500,000</strong>. City cash went from $29.3 million at the end of August 2026 to $60.6 million at the end of September.</p><div class="cols" role="img" aria-label="City cash at the end of each month, December 2025 to November 2026, from $22.5 million to $61.4 million">${B.cash.map(c => `<div class="${c[1] > 5e7 ? 'hot' : ''}"><b>${(c[1] / 1e6).toFixed(1)}</b><i style="height:${78 * c[1] / cMax}%"></i>${c[0]}</div>`).join('')}</div><p class="note">City cash at the end of each month, in millions, December 2025 to November 2026.</p><h3 style="margin-top:34px">What it is set aside for</h3>${bars(B.reserves, true)}</div></section>
+<section class="w band" id="tax"><h2 style="margin-bottom:26px">What do you pay the city in property tax?</h2>${tax}</section>
+<section class="band land" id="plan"><div class="w"><h2>What is planned over five years</h2><p class="note" style="margin-top:10px">Budget years run October through September. Amounts after FY2027 are forecasts, not approved spending.</p><div class="scroll"><table class="plan"><thead><tr><th>Project</th>${B.years.map(y => `<th class="n">${y}</th>`).join('')}</tr></thead><tbody>${B.plan.map(p => `<tr><th scope="row">${e(p[0])}<p class="note">${e(p[2])} <a href="${B.pdf}#page=${p[4]}" target="_blank" rel="noopener">Page ${p[4]}</a></p></th>${p[3].map(a => `<td class="n">${a === 'finish' ? 'Finishes' : a ? whole(a) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></section>
+<section class="w band" id="approved"><h2>Spending council has approved</h2><p class="note" style="margin-top:10px">Largest first, from April 21 to ${day(last.date)}. These are the amounts approved, not what has been paid.</p>${tbl('out', 'Approved')}<h3 style="margin-top:44px">Money coming in</h3><p class="note" style="margin-top:6px">Property sales, grants and donations approved by council.</p>${tbl('in', 'Amount')}</section>
+<section class="band land" id="audit" style="margin-bottom:-56px"><div class="w"><h2>The last audit was clean</h2><p style="margin-top:12px">${B.audit.label}. The auditors gave a clean opinion and reported no findings. <a href="${B.audit.source}" target="_blank" rel="noopener">Read the financial statements</a></p><div class="scroll"><table><thead><tr><th>Fund</th><th class="n">Money in</th><th class="n">Money out</th><th class="n">Year-end balance</th></tr></thead><tbody>${B.audit.funds.map(f => `<tr><td>${e(f[0])}</td><td class="n">${usd(f[1])}</td><td class="n">${usd(f[2])}</td><td class="n">${usd(f[3])}</td></tr>`).join('')}<tr class="t"><td>Total</td>${[1, 2, 3].map(i => `<td class="n">${usd(sum(B.audit.funds, i))}</td>`).join('')}</tr></tbody></table></div><p class="note" style="margin-top:14px;max-width:86ch">These are the city’s governmental funds. Water and sewer were reported separately. Transfers between funds are not shown, so in minus out will not equal the change in balance.</p><h3 style="margin-top:34px">City debt</h3><p style="margin-top:8px">The budget plans for the city to be free of bond debt this year. The last scheduled payment is May 1, 2027, with $240,000 in principal left.</p></div></section>`);
+
+/* ---------- votes ---------- */
+const una = V.filter(v => !v.abstain && (!v.no || !v.yes)).length;
+page('/votes/', 'Council votes', `Search ${V.length} Neosho City Council decisions by word, topic or result.`, `
+<div class="w top"><h1>How council voted</h1><p>${V.length} decisions since April 2026. All but ${V.length - una} were unanimous.</p></div>
+<div class="w"><div class="flt"><label>Search<input id="v-q" type="search" placeholder="Try golf or annex"></label><label>Topic<select id="v-topic"><option value="">All topics</option>${uniq(V.map(v => v.topic)).map(t => `<option>${e(t)}</option>`).join('')}</select></label><label>Result<select id="v-res"><option value="">All results</option><option>Passed</option><option>Failed</option><option value="split">Not unanimous</option></select></label></div><p class="note" id="v-count" aria-live="polite"></p>${key}<div id="v-list">${V.slice().reverse().map(v => vote(v, true)).join('')}</div><p class="note" style="border-top:1px solid var(--rule);padding-top:14px">Results read yes-no-abstain. Routine items such as agenda approval, consent agendas, closed-session motions, items settled without a vote and most board appointments are left out.</p></div>`);
+
+/* ---------- about the data ---------- */
+page('/about-the-data/', 'Where the information comes from', 'The public records behind this site, how it is checked, and every correction.', `
+<div class="w top"><h1>Where the information comes from</h1><p>Everything here comes from public records. Last updated ${day(S.updated)}.</p></div>
+<div class="w prose"><h2 style="margin-top:0">The records</h2><ul><li><a href="https://ecode360.com/NE3370/documents/Minutes" target="_blank" rel="noopener">Approved council minutes</a>, posted by the city</li><li>Minutes and reports in council agenda packets</li><li><a href="${B.pdf}" target="_blank" rel="noopener">The adopted FY2027 budget</a> (PDF, 160 pages)</li><li><a href="${B.statusPdf}" target="_blank" rel="noopener">Monthly budget, cash and sales tax reports</a>, from the December 15 agenda packet</li><li><a href="${B.audit.source}" target="_blank" rel="noopener">The city’s audited financial statements</a> for fiscal year 2025</li><li>Recordings of open council meetings</li></ul>
+<h2>How it is put together</h2><p>Jake Evans compiles this site with help from an AI tool, Claude. Claude reads the records, writes the summaries and compares the figures with the source. Jake decides what is published.</p><p>Right after a meeting, the recap is based on the recording and marked unofficial. It is checked again when the approved minutes come out.</p>
+<h2>What the labels mean</h2><ul><li><strong>From official minutes:</strong> the city has posted the approved minutes.</li><li><strong>From minutes in the agenda packet:</strong> the copy given to council before the meeting where it approves them.</li><li><strong>Unofficial until minutes are approved:</strong> based on the meeting recording and agenda.</li></ul>
+<h2 id="corrections">Corrections</h2>${S.corrections.map(c => `<p><strong>${e(c[0])}.</strong> ${e(c[1])}</p>`).join('')}
+<h2>Not an official city site</h2><p>This site is Jake’s own. It does not speak for the City of Neosho or the council. If anything here differs from the official record, the official record is correct.</p></div>`);
+page('/404.html', 'Page not found', 'That page is not here.', `<div class="w top" style="min-height:46vh"><h1>That page isn’t here</h1><p style="margin-bottom:24px">It may have moved. Try searching for it.</p>${searchForm('q-404', 'Search the site').replace('class="sr"', 'class="sr" style="border:1.5px solid var(--deep);border-radius:8px"')}</div>`, { hidden: true });
+
+/* ---------- old addresses ---------- */
+const redirect = (f, to, script = '') => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, `<!DOCTYPE html>\n<html lang="en"><head><meta charset="UTF-8"><title>This page has moved</title><link rel="canonical" href="${SITE}${to}">${script}<meta http-equiv="refresh" content="0; url=${to}"></head><body><p><a href="${to}">This page has moved</a></p></body></html>\n`); };
+redirect('pages/tracker/index.html', '/projects/', `<script>var t={budget:'/money/',money:'/money/#approved',votes:'/votes/',records:'/about-the-data/'}[location.hash.slice(1)];if(t)location.replace(t)</script>`);
+redirect('pages/meetings/index.html', '/meetings/');
+
+/* ---------- search, feed, sitemap ---------- */
+const idx = [
+  ...P.map(p => ({ t: p.name, k: `Project. ${p.status}${p.cost ? '. ' + p.cost : ''}`, u: `/projects/${p.slug}/`, x: [p.note, p.topic, p.place, p.budget, ...p.events.map(x => x.text)].join(' '), w: 9, d: p.events[p.events.length - 1].date })),
+  ...M.map(m => ({ t: m.headline, k: `Meeting recap, ${day(m.date)}`, u: mUrl(m.date), x: [...m.summary, ...m.more.flat(), ...m.next, day(m.date)].join(' '), w: 5, d: m.date })),
+  ...V.map(v => ({ t: v.title, k: `Vote, ${day(v.date)}. ${v.result} ${count(v)}${v.amount ? '. ' + usd(v.amount) : ''}`, u: mUrl(v.date), x: [v.item, v.topic, v.note].join(' '), d: v.date })),
+  ...[['Property tax estimator', 'See what you pay the city each year', '/money/#tax', 'house home rate levy calculator taxes'], ['City budget, FY2027', 'What the city plans to spend', '/money/', 'money spending departments police fire streets parks golf'], ['Five-year plan', 'Projects planned through FY2031', '/money/#plan', B.plan.map(p => p[0]).join(' ')], ['Sales tax', 'How much it brings in', '/money/#income', 'revenue'], ['Audit and city debt', 'Fiscal year 2025', '/money/#audit', 'bonds financial statements'], ['Neosho Government 101', 'Guide', '/pages/government-101/', 'charter code ordinances how government works'], ['About Jake Evans', 'Who runs this site', '/pages/about/', 'council member contact']].map(a => ({ t: a[0], k: a[1], u: a[2], x: a[3], w: 12 }))
+];
+fs.writeFileSync('data/search.json', '[\n' + idx.map(x => JSON.stringify(x)).join(',\n') + '\n]\n');
+const rfc = d => new Date(d + 'T18:00:00Z').toUTCString();
+fs.writeFileSync('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Jake Evans News: Neosho council meetings</title><link>${SITE}/meetings/</link><description>Plain-English recaps of Neosho City Council meetings.</description>\n${M.slice().reverse().map(m => `<item><title>${e(m.headline)}</title><link>${SITE}${mUrl(m.date)}</link><guid>${SITE}${mUrl(m.date)}</guid><pubDate>${rfc(m.date)}</pubDate><description>${e(m.summary.join(' '))}</description></item>`).join('\n')}\n</channel></rss>\n`);
+const old = ['about', 'government-101', 'preparing-to-serve', 'articles'].map(x => [`/pages/${x}/`, S.updated]);
+fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...pages, ...old].map(p => `<url><loc>${SITE}${p[0]}</loc><lastmod>${p[1]}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+console.log(`Built ${pages.length} pages: ${M.length} meetings, ${P.length} projects, ${V.length} votes. Budget ${mil(total)}, spent ${mil(spent)}, under contract ${mil(under)}.`);

@@ -1,0 +1,32 @@
+# jakeevansnews.com
+
+Neosho city government in plain English. Run personally by Jake Evans; not an official City of Neosho site.
+
+## How it works
+Everything visitors see about meetings, projects, votes and money is built from the files in `data/`. Edit those, never the built pages.
+
+| File | Holds |
+|---|---|
+| `data/meetings.json` | One record per meeting: headline, summary, what's next, source, status |
+| `data/votes.json` | One record per council decision |
+| `data/projects.json` | One record per project, with its history and map location |
+| `data/budget.json` | Budget, spending so far, cash, sales tax, five-year plan, audit |
+| `data/site.json` | Last-updated date, next meeting, corrections |
+| `records/` | Public PDFs the site links to |
+
+## Update
+1. Edit the files in `data/` (and add any PDF to `records/`).
+2. `node tools/build.cjs` checks the data and builds every page. It stops if something doesn't add up.
+3. `python3 tools/cards.py` makes share pictures for new pages.
+4. `python3 tools/check.py` opens every page on a computer and a phone and reports problems.
+5. `python3 tools/preview.py /tmp/preview` makes a private copy to review.
+6. Merge to `main` to publish.
+
+## Data rules
+- **Meeting status:** `unofficial` (recording and agenda), then `packet` (minutes in the next agenda packet), then `official` (posted by the city).
+- **Vote `kind`:** `out` = city spending, `in` = money coming in, `""` = not counted. A contract vote that repeats an approved bid is `""`, so no dollar is counted twice.
+- **Project `step`:** 1 discussion, 2 planning, 3 contract, 4 building, 5 done, 0 none. `match` is the word pattern that finds the project's votes. `approx: true` means the pin shows a general area.
+- Never show how an individual member voted, except where a recap needs it to explain a split vote.
+- Only public, open-session information. Nothing from closed sessions.
+
+Street map: U.S. Census Bureau (public domain). Fonts: Public Sans and Newsreader (Open Font License).

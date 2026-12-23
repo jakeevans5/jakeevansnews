@@ -1,3 +1,4 @@
+@import url("/css/header.css");
 /* Base Resets */
 body {
   margin: 0;
@@ -587,3 +588,16 @@ a:focus {
   .jenews-grid-parts { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.25rem; }
   .centered-photo { height: 260px; }
 }
+
+
+/* Match the guides and articles to the rest of the site */
+body { background: #fff; color: var(--ink); }
+.jenews-home, .container, .neosho-wrap, .jenews-content, .markdown-body { font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--ink); }
+.jenews-home :is(h1, h2, h3, h4), .markdown-body :is(h1, h2, h3, h4), .neosho-title, .neosho-h2 { font-family: var(--serif); font-weight: 650; letter-spacing: -0.012em; }
+.jenews-wrap { max-width: 1200px; padding: 0 max(16px, 3vw) 0; }
+.jenews-wrap main { max-width: 900px; margin: 18px auto 0; }
+.jenews-content, .meetings-content, .jenews-card, .jenews-mini, .card, .neosho-card { box-shadow: none; border-color: var(--rule); border-radius: 6px; }
+.jenews-kicker { text-transform: none; letter-spacing: 0; font-size: 15px; color: var(--deep); font-family: var(--sans); }
+.jenews-content a, .markdown-body a { color: var(--deep); }
+#site-footer { margin-inline: calc(50% - 50vw); }
+html { overflow-x: clip; }
