@@ -4,7 +4,7 @@ import io, os, sys
 from PIL import Image, ImageOps, ImageCms, ImageFilter
 JOBS = dict(  # name: (file, crop, width, [areas to blur])
  sign=('ab23f231-image.jpg', (0, 0, 1, 1), 1800, [(.518, .712, .551, .748), (.878, .634, .914, .655)]),
- flowerbox=('ddb6c7d5-image.jpg', (.03, .10, .97, .62), 1600, []),
+ flowerbox=('ddb6c7d5-image.jpg', (.03, .10, .97, .62), 1400, []),
  clock=('f255989f-image.jpg', (0, .47, 1, 1), 900, []),
  stage=('e3d3eab6-image.jpg', (.08, .41, .92, .80), 900, []),
  main=('d2513b44-image.jpg', (.08, .24, .92, .70), 900, []),

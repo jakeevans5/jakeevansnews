@@ -131,5 +131,26 @@
   // Project timeline: keep the "today" line on today
   $$(".gt[data-t0]").forEach(function (g) { var a = +g.dataset.t0, z = +g.dataset.t1; g.style.setProperty("--now", Math.min(100, Math.max(0, 100 * (Date.now() - a) / (z - a))).toFixed(2)); });
 
+  // Photo strip: moves by itself until someone touches it, pauses it or prefers less motion
+  $$("[data-pics]").forEach(function (box) {
+    var s = $(".pics-s", box), play = $("[data-play]", box), figs = $$("figure", s), on = false, over = false, seen = false;
+    var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function go(d) {
+      var pos = figs.map(function (f) { return f.offsetLeft - figs[0].offsetLeft; }), max = s.scrollWidth - s.clientWidth, x = s.scrollLeft, to;
+      if (d > 0) to = x >= max - 4 ? 0 : Math.min(max, pos.filter(function (p) { return p > x + 8; })[0] || max);
+      else to = x <= 4 ? max : pos.filter(function (p) { return p < x - 8; }).pop() || 0;
+      s.scrollTo({ left: to, behavior: calm ? "auto" : "smooth" });
+    }
+    function set(v) { on = v; play.textContent = v ? "Pause" : "Play"; }
+    $("[data-back]", box).onclick = function () { set(false); go(-1); };
+    $("[data-fwd]", box).onclick = function () { set(false); go(1); };
+    play.onclick = function () { set(!on); if (on) go(1); };
+    ["pointerdown", "wheel", "keydown"].forEach(function (t) { s.addEventListener(t, function (e) { if (t !== "wheel" || Math.abs(e.deltaX) > Math.abs(e.deltaY)) set(false); }, { passive: true }); });
+    s.addEventListener("mouseenter", function () { over = true; }); s.addEventListener("mouseleave", function () { over = false; });
+    if (window.IntersectionObserver) new IntersectionObserver(function (r) { seen = r[r.length - 1].isIntersecting; }, { threshold: .4 }).observe(s);
+    play.hidden = false; set(!calm);
+    setInterval(function () { if (on && !over && seen && !document.hidden) go(1); }, 3500);
+  });
+
   $$("[data-copy]").forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = "Link copied"; }, function () { b.textContent = b.dataset.copy; }); }; });
 })();

@@ -26,13 +26,11 @@ button, input, select { font: inherit; }
 
 /* hero */
 .town { background: #0b4a5e; } .town img { display: block; width: 100%; height: max(min(27vw, 370px), 17.8vw); object-fit: cover; }
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); background: var(--deep); color: #fff; }
-.hero-t { padding: clamp(32px, 4vw, 60px) clamp(20px, 4vw, 56px) clamp(32px, 4vw, 60px) max(16px, 3vw, calc((100vw - 1200px) / 2 + 3vw)); align-self: center; } .hero-t h1 { margin-bottom: 24px; }
-.hero-p { display: block; width: 100%; height: 100%; min-height: 560px; object-fit: cover; }
-.hall { display: block; width: 100%; height: auto; border-radius: 6px; margin-bottom: 22px; }
-.gal { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 22px; } .gal figure { margin: 0; display: flex; flex-direction: column; } .gal img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; } .gal figcaption { font-size: 15px; padding-top: 6px; color: var(--soft); }
-.gal figure:first-child { grid-column: 1 / -1; } .gal figure:first-child img { aspect-ratio: auto; }
-.me { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 26px; max-width: 560px; } .me img { border-radius: 50%; width: 88px; height: 88px; object-fit: cover; } .me p { margin: 0; font-size: 18px; color: #e3eef1; }
+.hi { background: var(--deep); color: #fff; padding-block: clamp(20px, 2.6vw, 34px) clamp(32px, 4vw, 52px); } .hi .w { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px clamp(28px, 5vw, 72px); align-items: center; } .hi h1 { margin-bottom: 22px; }
+.pics { padding-top: 18px; } .pics-s { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding-inline: 14px; scroll-padding-inline: 14px; } .pics-s::-webkit-scrollbar { display: none; }
+.pics figure { margin: 0; flex: none; scroll-snap-align: start; } .pics img { display: block; height: clamp(210px, 22vw, 330px); width: auto; max-width: none; border-radius: 6px; } .pics figcaption { font-size: 15px; padding-top: 7px; color: var(--soft); }
+.pics-b { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 6px; } .pics-b p { margin: 0; } .pics-b div { display: flex; gap: 8px; flex: none; } .pics-b button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: var(--deep); font-weight: 650; cursor: pointer; } .pics-b button:hover { background: var(--land); }
+.me { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 20px; align-items: center; } .me img { border-radius: 50%; width: 104px; height: 104px; object-fit: cover; } .me p { margin: 0; font-size: 18px; color: #e3eef1; }
 .hmap .map { height: clamp(380px, 42vw, 540px); border-radius: 6px; margin: 22px 0 30px; }
 .sr { position: relative; max-width: 560px; }
 .sr form { display: flex; background: #fff; border-radius: 6px; padding: 5px; }
@@ -197,6 +195,5 @@ details.all > summary { cursor: pointer; font-weight: 650; padding: 12px 0; colo
 .rct { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 0; padding-top: 14px; border-top: 2px dashed #9fb3b8; font: 650 24px/1.2 var(--serif); } .rct output { font-size: 34px; }
 @media (max-width: 860px) { .gt-row { grid-template-columns: minmax(0, 1fr); gap: 0; } .gt-n { padding-bottom: 2px; } .gt-head > span { display: none; } .gt-row:not(.gt-head) .gt-t { min-height: 30px; } .bl { columns: 1; } .bill { gap: 3px; } .bill b { font-size: 15px; } .rcw { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .town img { height: auto; } .me { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; } .me img { width: 76px; height: 76px; } }
-@media (max-width: 1000px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero-p { order: -1; min-height: 0; height: auto; aspect-ratio: 16 / 10; } .hero-t { padding: 28px max(16px, 3vw) 36px; } }
-@media (max-width: 860px) { .gal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
-.town.end { margin-bottom: -56px; }
+@media (max-width: 860px) { .hi .w { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .pics-s { align-items: flex-end; } .pics img { height: auto; max-height: 230px; max-width: calc(100vw - 28px); } }
