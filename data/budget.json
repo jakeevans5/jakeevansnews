@@ -514,5 +514,112 @@
    274119.44,
    306354.24
   ]
- }
+ },
+ "dollar": [
+  [
+   "Police",
+   [
+    "Police"
+   ]
+  ],
+  [
+   "Fire",
+   [
+    "Fire"
+   ]
+  ],
+  [
+   "Streets and drainage",
+   [
+    "Streets",
+    "Street and bridge tax fund",
+    "Drainage"
+   ]
+  ],
+  [
+   "City Hall offices",
+   [
+    "City administration",
+    "Finance",
+    "Human resources",
+    "City clerk",
+    "Information technology"
+   ]
+  ],
+  [
+   "Parks and golf",
+   [
+    "Parks and recreation",
+    "Golf course"
+   ]
+  ],
+  [
+   "Employee health insurance",
+   [
+    "Employee health insurance"
+   ]
+  ],
+  [
+   "Buildings, cemetery and recycling",
+   [
+    "Auditorium",
+    "Senior center",
+    "Cemetery",
+    "Recycle center"
+   ]
+  ],
+  [
+   "Everything else",
+   [
+    "Development services",
+    "Airport",
+    "Debt payments",
+    "Municipal court",
+    "Tourism",
+    "All other"
+   ]
+  ]
+ ],
+ "cityTaxes": [
+  [
+   "City services in general",
+   16,
+   "The main city sales tax. It helps pay for police, fire and City Hall."
+  ],
+  [
+   "Streets",
+   8,
+   "Two taxes. The smaller one is set to end in May 2027."
+  ],
+  [
+   "Police and fire",
+   8,
+   "Voters approved it in 2020."
+  ],
+  [
+   "Parks and drainage",
+   6,
+   "One tax, shared by both."
+  ],
+  [
+   "Fire Department",
+   4,
+   "In addition to its share of the police and fire tax."
+  ],
+  [
+   "Auditorium",
+   3,
+   "For the Municipal Auditorium."
+  ],
+  [
+   "Buildings and equipment",
+   2,
+   "The capital improvements tax."
+  ],
+  [
+   "Senior center",
+   1,
+   ""
+  ]
+ ]
 }

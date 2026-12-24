@@ -86,6 +86,11 @@
     "text": "Letter of intent approved so Spire can move gas lines. Staff said work could continue four to five weeks before the gas main got in the way.",
     "kind": "vote"
    }
+  ],
+  "work": "2026-08-26",
+  "end": [
+   "2028-01-31",
+   "planned finish January 2028"
   ]
  },
  {
@@ -195,7 +200,8 @@
     "text": "Council favored park hours of 6 a.m. to 10 p.m. Staff will bring back an ordinance.",
     "kind": "report"
    }
-  ]
+  ],
+  "work": "2026-10-06"
  },
  {
   "slug": "lower-school-branch",
@@ -283,7 +289,8 @@
     "text": "Easements and small land transfers near Coler Street approved.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2024-11-19"
  },
  {
   "slug": "water-sewer-sale",
@@ -350,7 +357,9 @@
     "text": "Asset transfer letter ratified.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-08-19",
+  "done": "2026-10-01"
  },
  {
   "slug": "daugherty-road-basin",
@@ -478,7 +487,8 @@
     "text": "Restriping of the square and Industrial Drive approved.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2026-05-19"
  },
  {
   "slug": "highway-59",
@@ -515,7 +525,8 @@
     "text": "Change Order No. 1 added $31,156.73.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-10-07"
  },
  {
   "slug": "morse-park-trail",
@@ -562,7 +573,8 @@
     "text": "Lighting contract approved.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-10-21"
  },
  {
   "slug": "golf-course-well",
@@ -589,7 +601,8 @@
     "text": "Contract approved.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2026-07-21"
  },
  {
   "slug": "senior-center-storage",
@@ -621,7 +634,8 @@
     "text": "Contract approved, 7-0.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2026-10-06"
  },
  {
   "slug": "buffalo-creek-lift-station",
@@ -685,7 +699,8 @@
     "text": "Contract approved. Staff said work would not start before October 2026.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2026-04-07"
  },
  {
   "slug": "recycle-center-fence",
@@ -707,7 +722,8 @@
     "text": "Bid and contract approved.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2026-07-21"
  },
  {
   "slug": "lzb-distribution-center",
@@ -857,7 +873,8 @@
     "text": "Norway Road right-of-way annexed so utilities can extend west.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2026-10-20"
  },
  {
   "slug": "summit-to-grant-road",
@@ -938,7 +955,13 @@
     "text": "Staff said the YMCA will not renew its contract to run the pool. Council members favored renovating the current pool. Staff said it would be closed in summer 2027 and could reopen in 2028.",
     "kind": "report"
    }
-  ]
+  ],
+  "end": [
+   "2028-05-31",
+   "could reopen in 2028 if council approves it"
+  ],
+  "maybe": true,
+    "from": "2026-12-15"
  },
  {
   "slug": "old-city-hall",
@@ -970,7 +993,8 @@
     "text": "Contract approved, 6-0.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2026-02-17"
  },
  {
   "slug": "airport-t-hangars",
@@ -1028,7 +1052,8 @@
     "text": "Grants of $204,555 and $584,055 accepted, first vote.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-04-15"
  },
  {
   "slug": "golf-course-irrigation",
@@ -1056,7 +1081,8 @@
     "text": "Labor contract approved for the second half.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-02-04"
  },
  {
   "slug": "scenic-park",
@@ -1099,7 +1125,8 @@
     "text": "Pavilion contract approved.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-06-17"
  },
  {
   "slug": "recycle-center-building",
@@ -1122,7 +1149,8 @@
     "text": "Roof change approved for $13,568.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-08-05"
  },
  {
   "slug": "downtown-sidewalks",
@@ -1150,7 +1178,8 @@
     "text": "More work added for $69,890.",
     "kind": "vote"
    }
-  ]
+  ],
+  "work": "2025-06-17"
  },
  {
   "slug": "big-spring-park-plan",
@@ -1206,6 +1235,7 @@
     "kind": "vote",
     "text": "A $15,451.26 change order passed its first vote."
    }
-  ]
+  ],
+  "work": "2023-12-19"
  }
 ]

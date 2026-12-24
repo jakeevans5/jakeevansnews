@@ -115,5 +115,21 @@
     show(+range.value);
   });
 
+  // Sales tax receipt
+  $$("[data-rc]").forEach(function (r) {
+    var box = $("#spend"), rows = $$("li", r);
+    function show(v) {
+      var total = Math.round(v * 3), raw = rows.map(function (l) { return v * l.dataset.n / 16; }), c = raw.map(Math.floor), left = total - c.reduce(function (a, b) { return a + b; }, 0);
+      raw.map(function (x, i) { return [x - c[i], i]; }).sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; }).slice(0, Math.max(0, left)).forEach(function (o) { c[o[1]]++; });
+      function money(n) { return "$" + (n / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+      rows.forEach(function (l, i) { $("strong", l).textContent = money(c[i]); }); $("output", r).textContent = money(total);
+    }
+    box.addEventListener("input", function () { show(Math.min(1e6, parseFloat(box.value.replace(/[^0-9.]/g, "")) || 0)); });
+    $$("[data-spend]").forEach(function (b) { b.onclick = function () { box.value = b.dataset.spend; show(+b.dataset.spend); }; });
+  });
+
+  // Project timeline: keep the "today" line on today
+  $$(".gt[data-t0]").forEach(function (g) { var a = +g.dataset.t0, z = +g.dataset.t1; g.style.setProperty("--now", Math.min(100, Math.max(0, 100 * (Date.now() - a) / (z - a))).toFixed(2)); });
+
   $$("[data-copy]").forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = "Link copied"; }, function () { b.textContent = b.dataset.copy; }); }; });
 })();
