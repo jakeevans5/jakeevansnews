@@ -37,3 +37,6 @@ Two per meeting: one before, one after, each with a link to the site. Copy a fil
 - Only public, open-session information. Nothing from closed sessions.
 
 Street map: U.S. Census Bureau (public domain). Fonts: Public Sans and Newsreader (Open Font License).
+
+Timeline fields in `data/projects.json`: `work` is the date the contract was approved or work began, `end` is the planned finish, `done` is when it finished.
+`python3 tools/money_posts.py FOLDER` makes the Facebook pictures of the dollar and the sales tax.
