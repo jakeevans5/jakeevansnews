@@ -197,3 +197,13 @@ details.all > summary { cursor: pointer; font-weight: 650; padding: 12px 0; colo
 @media (max-width: 640px) { .town img { height: auto; } .me { grid-template-columns: 76px minmax(0, 1fr); gap: 14px; } .me img { width: 76px; height: 76px; } }
 @media (max-width: 860px) { .hi .w { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 560px) { .pics-s { align-items: flex-end; } .pics img { height: auto; max-height: 230px; max-width: calc(100vw - 28px); } }
+
+/* phone page */
+.phn { display: grid; grid-template-columns: minmax(0, 1fr) 264px; gap: 24px clamp(28px, 6vw, 90px); align-items: end; padding-bottom: 0; } .phn > div { align-self: center; padding-bottom: 28px; } .ph { display: block; width: 100%; height: auto; }
+.phn .yb-a, .land .yb-a { display: inline-block; background: var(--deep); color: #fff; font-weight: 650; text-decoration: none; padding: 13px 24px; border-radius: 6px; min-height: 48px; box-sizing: border-box; } .phn .yb-a[hidden] { display: none; } .land .yb-a:hover, .phn .yb-a:hover { background: #083746; } .land .yb p { color: var(--ink); } .phn button.yb-a { border: 0; cursor: pointer; margin-top: 20px; font: inherit; font-weight: 650; }
+.fbn { background: var(--land); border-radius: 6px; padding: 14px 16px; }
+.phs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px clamp(28px, 5vw, 72px); border-top: 1px solid var(--rule); } .phs ol { list-style: none; padding: 0; margin: 14px 0 0; } .phs li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--rule); } .phs strong { display: block; font-size: 19px; line-height: 1.3; } .phs span { display: block; color: var(--soft); font-size: 16px; margin-top: 3px; }
+.ic { width: 52px; height: 52px; padding: 12px; background: var(--deep); color: #fff; border-radius: 12px; box-sizing: border-box; }
+.ybi { display: flex; gap: 20px; align-items: center; } .ybi img { border-radius: 17px; flex: none; }
+@media (max-width: 860px) { .phs { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .phn { grid-template-columns: minmax(0, 1fr); } .ph { width: 160px; margin: 0 auto; } }

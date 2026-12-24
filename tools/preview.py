@@ -2,7 +2,7 @@
 Usage: python3 tools/preview.py OUTPUT_FOLDER   (PDFs and the older guide pages link to the live site)"""
 import os, re, shutil, sys, glob
 out = sys.argv[1]; shutil.rmtree(out, ignore_errors=True); LIVE = 'https://www.jakeevansnews.com'
-new = ['index.html', 'money/index.html', 'votes/index.html', 'about-the-data/index.html', 'projects/index.html', 'meetings/index.html', '2026/index.html'] + glob.glob('projects/*/index.html') + glob.glob('topics/*/index.html') + ['topics/index.html'] + glob.glob('meetings/*/index.html')
+new = ['index.html', 'money/index.html', 'votes/index.html', 'about-the-data/index.html', 'projects/index.html', 'meetings/index.html', '2026/index.html', 'phone/index.html'] + glob.glob('projects/*/index.html') + glob.glob('topics/*/index.html') + ['topics/index.html'] + glob.glob('meetings/*/index.html')
 guides = [f for f in glob.glob('pages/government-101/*/*.html') if '/css/site.css' in open(f, encoding='utf8').read()]; new += guides
 def link(m, up):
     q, p = m[1], m[2]
@@ -18,7 +18,7 @@ for f in new:
     s = s.replace('<script src=', '<script>window.PREVIEW=1</script><script src=')
     if f == 'index.html': s = s.replace('</title>', '</title>\n<meta name="claude:search" content="Private preview of a local news website about Neosho, Missouri city government. Visitors search council votes, read meeting recaps, explore city projects on a street map, follow the city budget and estimate their city property tax. Large postcard letters spell Neosho with town scenes inside.">', 1)
     d = os.path.join(out, f); os.makedirs(os.path.dirname(d) or out, exist_ok=True); open(d, 'w', encoding='utf8').write(s)
-for f in glob.glob('assets/images/art/*.webp') + glob.glob('assets/images/town/*.webp') + ['css/site.css', 'css/header.css', 'js/site.js', 'data/search.json', 'assets/images/neosho-map.webp', 'assets/images/neosho-wide.webp', 'assets/images/neosho-tall.webp', 'assets/images/jake-evans-cc.png', 'fonts/public-sans.woff2', 'fonts/newsreader.woff2']:
+for f in glob.glob('assets/images/art/*.webp') + glob.glob('assets/images/town/*.webp') + glob.glob('assets/favicons/phone-*.png') + ['css/site.css', 'css/header.css', 'js/site.js', 'data/search.json', 'assets/images/neosho-map.webp', 'assets/images/neosho-wide.webp', 'assets/images/neosho-tall.webp', 'assets/images/jake-evans-cc.png', 'fonts/public-sans.woff2', 'fonts/newsreader.woff2']:
     d = os.path.join(out, f); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy(f, d)
 for f in ('css/site.css', 'css/header.css'):
     s = re.sub(r'\?v=\w+"', '"', open(f'{out}/{f}').read()).replace('"/css/header.css"', '"header.css"').replace('"/fonts/', '"../fonts/'); open(f'{out}/{f}', 'w').write(s)

@@ -152,5 +152,15 @@
     setInterval(function () { if (on && !over && seen && !document.hidden) go(1); }, 3500);
   });
 
+  // Phone page: show the visitor's own phone first and offer a button where the browser allows it
+  if ($("[data-os]")) {
+    var ua = navigator.userAgent, os = /android/i.test(ua) ? "android" : /iphone|ipad|ipod/i.test(ua) ? "ios" : "", ask;
+    if (os === "android") { var a = $('[data-os="android"]'); a.parentNode.insertBefore(a, a.parentNode.firstChild); }
+    if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("[data-installed]").hidden = false;
+    else if (/FBAN|FBAV|FB_IAB|Instagram/i.test(ua)) $("[data-inapp]").hidden = false;
+    addEventListener("beforeinstallprompt", function (e) { if (!os) return; e.preventDefault(); ask = e; $("[data-install]").hidden = false; });
+    $("[data-install]").onclick = function () { if (ask) { ask.prompt(); ask = null; this.hidden = true; } };
+  }
+
   $$("[data-copy]").forEach(function (b) { b.onclick = function () { navigator.clipboard.writeText(b.dataset.copy).then(function () { b.textContent = "Link copied"; }, function () { b.textContent = b.dataset.copy; }); }; });
 })();
