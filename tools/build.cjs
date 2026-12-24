@@ -218,3 +218,13 @@ const old = ['about', 'government-101', 'preparing-to-serve', 'articles'].map(x 
 fs.writeFileSync('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...pages, ...old].map(p => `<url><loc>${SITE}${p[0]}</loc><lastmod>${p[1]}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log(`Built ${pages.length} pages: ${M.length} meetings, ${P.length} projects, ${V.length} votes. Budget ${mil(total)}, spent ${mil(spent)}, under contract ${mil(under)}.`);
+
+/* ---------- design files: a new address whenever they change, so phones never mix a new page with an old copy ---------- */
+const read = f => fs.readFileSync(f, 'utf8'), hash = s => require('crypto').createHash('sha1').update(s).digest('hex').slice(0, 8);
+const hv = hash(read('css/header.css'));
+for (const f of ['css/site.css', 'css/style.css']) { const s = read(f), n = s.replace(/header\.css(\?v=\w+)?"/, `header.css?v=${hv}"`); if (n !== s) fs.writeFileSync(f, n); }
+const ver = Object.fromEntries(['css/site.css', 'css/style.css', 'js/site.js'].map(f => [f, hash(read(f))]));
+const stamp = d => fs.readdirSync(d, { withFileTypes: true }).forEach(x => { const p = path.join(d, x.name);
+  if (x.isDirectory()) return /^(\.git|node_modules)$/.test(x.name) || stamp(p);
+  if (!p.endsWith('.html')) return; const s = read(p), n = s.replace(/"\/((?:css|js)\/[\w.]+)(?:\?v=\w+)?"/g, (m, a) => ver[a] ? `"/${a}?v=${ver[a]}"` : m); if (n !== s) fs.writeFileSync(p, n); });
+stamp('.');

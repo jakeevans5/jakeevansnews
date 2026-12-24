@@ -1,4 +1,4 @@
-@import url("/css/header.css");
+@import url("/css/header.css?v=a859ccd5");
 * { box-sizing: border-box; }
 html { scroll-padding-top: 20px; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.55 var(--sans); overflow-x: clip; }

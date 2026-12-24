@@ -11,7 +11,7 @@ def link(m, up):
     if path == '' or path.endswith('/'): path += 'index.html'
     return q + up + path + ('#' + h if h else '')
 for f in new:
-    up = '../' * f.count('/'); s = open(f, encoding='utf8').read()
+    up = '../' * f.count('/'); s = re.sub(r'(\.(?:css|js))\?v=\w+"', r'\1"', open(f, encoding='utf8').read())
     s = re.sub(r'<link rel="(icon|apple-touch-icon|manifest|alternate|canonical)"[^>]*>|<meta (property="og|name="twitter)[^>]*>', '', s)
     s = re.sub(r'((?:href|src)=")(/[^"/][^"]*|/)(?=")', lambda m: link(m, up), s)
     s = s.replace('<script src=', '<script>window.PREVIEW=1</script><script src=')
@@ -20,5 +20,5 @@ for f in new:
 for f in ['css/site.css', 'css/header.css', 'js/site.js', 'data/search.json', 'assets/images/neosho-map.webp', 'assets/images/jake-evans-cc.png', 'fonts/public-sans.woff2', 'fonts/newsreader.woff2']:
     d = os.path.join(out, f); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy(f, d)
 for f in ('css/site.css', 'css/header.css'):
-    s = open(f'{out}/{f}').read().replace('"/css/header.css"', '"header.css"').replace('"/fonts/', '"../fonts/'); open(f'{out}/{f}', 'w').write(s)
+    s = re.sub(r'\?v=\w+"', '"', open(f'{out}/{f}').read()).replace('"/css/header.css"', '"header.css"').replace('"/fonts/', '"../fonts/'); open(f'{out}/{f}', 'w').write(s)
 print(sum(len(x[2]) for x in os.walk(out)), 'files in', out)
