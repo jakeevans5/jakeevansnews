@@ -13,12 +13,12 @@ def link(m, up):
 for f in new:
     up = '../' * f.count('/'); s = re.sub(r'(\.(?:css|js))\?v=\w+"', r'\1"', open(f, encoding='utf8').read())
     s = re.sub(r'<link rel="(icon|apple-touch-icon|manifest|alternate|canonical)"[^>]*>|<meta (property="og|name="twitter)[^>]*>', '', s)
-    s = re.sub(r'((?:href|src)=")(/[^"/][^"]*|/)(?=")', lambda m: link(m, up), s)
+    s = re.sub(r'((?:href|src|srcset)=")(/[^"/][^"]*|/)(?=")', lambda m: link(m, up), s)
     s = re.sub(r'<script data-goatcounter[^>]*></script>\n?', '', s)
     s = s.replace('<script src=', '<script>window.PREVIEW=1</script><script src=')
-    if f == 'index.html': s = s.replace('</title>', '</title>\n<meta name="claude:search" content="Private preview of a local news website about Neosho, Missouri city government. Visitors search council votes, read meeting recaps, explore city projects on a street map, follow the city budget and estimate their city property tax. Deep blue and pale green with a serif headline.">', 1)
+    if f == 'index.html': s = s.replace('</title>', '</title>\n<meta name="claude:search" content="Private preview of a local news website about Neosho, Missouri city government. Visitors search council votes, read meeting recaps, explore city projects on a street map, follow the city budget and estimate their city property tax. Large postcard letters spell Neosho with town scenes inside.">', 1)
     d = os.path.join(out, f); os.makedirs(os.path.dirname(d) or out, exist_ok=True); open(d, 'w', encoding='utf8').write(s)
-for f in glob.glob('assets/images/art/*.webp') + ['css/site.css', 'css/header.css', 'js/site.js', 'data/search.json', 'assets/images/neosho-map.webp', 'assets/images/jake-evans-cc.png', 'fonts/public-sans.woff2', 'fonts/newsreader.woff2']:
+for f in glob.glob('assets/images/art/*.webp') + ['css/site.css', 'css/header.css', 'js/site.js', 'data/search.json', 'assets/images/neosho-map.webp', 'assets/images/neosho-wide.webp', 'assets/images/neosho-tall.webp', 'assets/images/jake-evans-cc.png', 'fonts/public-sans.woff2', 'fonts/newsreader.woff2']:
     d = os.path.join(out, f); os.makedirs(os.path.dirname(d), exist_ok=True); shutil.copy(f, d)
 for f in ('css/site.css', 'css/header.css'):
     s = re.sub(r'\?v=\w+"', '"', open(f'{out}/{f}').read()).replace('"/css/header.css"', '"header.css"').replace('"/fonts/', '"../fonts/'); open(f'{out}/{f}', 'w').write(s)
