@@ -1,7 +1,7 @@
 # What Has Surprised Me Most So Far
 ### Why understanding the system matters before offering solutions
 
-<img src="/assets/images/series-3/part-5.jpg" alt="How I Think About Being Wrong and Course-Correcting" class="centered-photo" />
+<img src="/assets/images/art/layers.webp" alt="Drawing of a city map on top of a stack of layers" width="1600" height="900" class="centered-photo art" />
 
 When I look back over everything I’ve been learning, I wouldn’t describe any of it as shocking.
 

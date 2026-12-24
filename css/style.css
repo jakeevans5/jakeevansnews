@@ -605,3 +605,6 @@ html { overflow-x: clip; }
 .photo { margin: 22px 0; }
 .photo img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .photo figcaption { font-size: 15px; line-height: 1.45; color: var(--soft); margin-top: 8px; }
+
+/* Drawn article pictures (tools/art.py) */
+.centered-photo.art { height: auto; aspect-ratio: 16 / 9; border-radius: 6px; box-shadow: none; }

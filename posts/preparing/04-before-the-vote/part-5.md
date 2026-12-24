@@ -1,7 +1,7 @@
 # What I Deliberately Leave Until the Meeting
 ### Letting understanding come before conclusions
 
-<img src="/assets/images/series-4/part-5.jpg" alt="How I Think About Being Wrong and Course-Correcting" class="centered-photo" />
+<img src="/assets/images/art/dais.webp" alt="Drawing of seven empty council seats with microphones" width="1600" height="900" class="centered-photo art" />
 
 I don’t usually walk into meetings trying to hold conclusions back — because I don’t try to form them early in the first place.
 

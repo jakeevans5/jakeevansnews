@@ -1,7 +1,7 @@
 # What I Expect to Be Held To
 ### Standards That Don’t Change With Authority
 
-<img src="/assets/images/series-5/part-5.jpg" alt="How I Think About Being Wrong and Course-Correcting" class="centered-photo" />
+<img src="/assets/images/art/standards.webp" alt="Drawing of a dog tag listing the seven Army Values" width="1600" height="900" class="centered-photo art" />
 
 When I think about what people should reasonably be able to hold me to—especially before I’m sworn in—I don’t think in terms of outcomes or decisions.
 

@@ -1,7 +1,7 @@
 # Council vs. Staff Roles
 ### Why understanding who does what changes how people engage
 
-<img src="/assets/images/series-3/part-2.webp" alt="Council vs. Staff Roles" class="centered-photo" />
+<img src="/assets/images/art/roles.webp" alt="Diagram: the seven-member council sets the direction, the city manager reports to council, and staff in streets, parks, police and fire do the daily work" width="1600" height="900" class="centered-photo art" />
 
 Before I started paying close attention to local government, I assumed it worked like a smaller version of the federal system.
 

@@ -1,7 +1,7 @@
 # How I Think About Decision-Making
 ### Why process matters more to me than certainty
 
-<img src="/assets/images/series-2/part-1.webp" alt="How I Think About Decision-Making" class="centered-photo" />
+<img src="/assets/images/art/decisions.webp" alt="Drawing of a mapped route with several stops and two dead ends" width="1600" height="900" class="centered-photo art" />
 
 When people talk about decision-making, it’s often framed as confidence versus hesitation, or instinct versus analysis. For me, it’s less about speed or certainty and more about process — how I arrive at a decision, not how quickly I land on one.
 

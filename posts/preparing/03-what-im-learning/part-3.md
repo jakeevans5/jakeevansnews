@@ -1,7 +1,7 @@
 # What I’m Learning, Part 3: Budgets, Constraints, and Tradeoffs
 ### Why funding decisions aren’t as flexible as they appear
 
-<img src="/assets/images/series-3/part-3.jpeg" alt="Budgets, Constraints, and Tradeoffs" class="centered-photo" />
+<img src="/assets/images/art/budgets.webp" alt="Drawing of three separate jars of money labeled water, streets and parks" width="1600" height="900" class="centered-photo art" />
 
 Going into this, I felt like I already had a decent understanding of how city budgets worked.
 

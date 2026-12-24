@@ -1,7 +1,7 @@
 # What I'm Intentionally Not Doing Yet
 ### Understanding Without Assuming Authority
 
-<img src="/assets/images/series-5/part-2.webp" alt="What I'm Intentionally Not Doing Yet" class="centered-photo" />
+<img src="/assets/images/art/citizen.webp" alt="Drawing of a park bench across the lawn from a city building" width="1600" height="900" class="centered-photo art" />
 
 Before I’m sworn in, I don’t think in terms of acting or holding anything back—because there is no authority to act with.
 

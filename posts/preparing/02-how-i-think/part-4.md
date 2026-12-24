@@ -1,7 +1,7 @@
 # How I Think About Transparency
 ### Why clarity matters more than access
 
-<img src="/assets/images/series-2/part-4.webp" alt="How I Think About Transparency" class="centered-photo" />
+<img src="/assets/images/art/transparency.webp" alt="Drawing of a machine with a window showing its gears" width="1600" height="900" class="centered-photo art" />
 
 Transparency, to me, isn’t complicated or abstract. It’s face value. It’s about letting people see how things actually work so they’re not left confused, guessing, or filling in gaps on their own.
 

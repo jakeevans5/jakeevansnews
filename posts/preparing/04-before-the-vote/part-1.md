@@ -1,7 +1,7 @@
 # How I Read Agendas and Packets
 ### Finding context before details
 
-<img src="/assets/images/series-4/part-1.webp" alt="How I Read Agendas and Packets" class="centered-photo" />
+<img src="/assets/images/art/packet.webp" alt="Drawing of a thick meeting packet with an agenda on top" width="1600" height="900" class="centered-photo art" />
 
 I always start with the agenda.
 

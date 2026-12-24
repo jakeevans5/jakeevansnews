@@ -1,7 +1,7 @@
 # How I Think About Listening to the Public
 ### Why understanding comes before responding
 
-<img src="/assets/images/series-2/part-3.webp" alt="How I Think About Listening to the Public" class="centered-photo" />
+<img src="/assets/images/art/listening.webp" alt="Drawing of a public microphone in front of rows of seats" width="1600" height="900" class="centered-photo art" />
 
 Listening, to me, isn’t about waiting for my turn to speak. It’s about making sure I actually understand what someone is trying to tell me — without misinterpretation, assumption, or unnecessary filtering.
 

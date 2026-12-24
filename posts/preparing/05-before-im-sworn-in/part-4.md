@@ -1,7 +1,7 @@
 # How I Approach Uncertainty and Gray Areas
 ### Exhausting What’s Knowable Before Accepting What Isn’t
 
-<img src="/assets/images/series-5/part-4.jpeg" alt="Empty Room" class="centered-photo" />
+<img src="/assets/images/art/gray-areas.webp" alt="Drawing of a path and a blank signpost in the fog" width="1600" height="900" class="centered-photo art" />
 
 Before I’m sworn in, uncertainty doesn’t feel like something to resolve. It feels like something to understand.
 

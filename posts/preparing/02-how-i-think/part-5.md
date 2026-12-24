@@ -1,7 +1,7 @@
 # How I Think About Being Wrong and Course-Correcting
 ### Why learning from mistakes matters more than avoiding them
 
-<img src="/assets/images/series-2/part-5.jpg" alt="How I Think About Being Wrong and Course-Correcting" class="centered-photo" />
+<img src="/assets/images/art/correcting.webp" alt="Drawing of a page with one line crossed out and rewritten" width="1600" height="900" class="centered-photo art" />
 
 Being wrong doesn’t bother me the way it seems to bother some people. I don’t attach embarrassment, guilt, or defensiveness to it. I see being wrong — and correcting myself — as part of being human. History is full of genuinely great people who were wrong about things they believed were right. I don’t see myself as above that.
 

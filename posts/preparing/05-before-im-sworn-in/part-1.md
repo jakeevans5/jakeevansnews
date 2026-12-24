@@ -1,7 +1,7 @@
 # What I'm Focused on Right Now
 ### Learning Before Forming Opinions
 
-<img src="/assets/images/series-5/part-1.webp" alt="What I'm Focused on Right Now" class="centered-photo" />
+<img src="/assets/images/art/learning.webp" alt="Drawing of books labeled City Charter, City Code, Ordinances and Minutes" width="1600" height="900" class="centered-photo art" />
 
 Before I’m sworn in, my focus is fairly narrow and very intentional.
 

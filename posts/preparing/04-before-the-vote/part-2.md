@@ -1,7 +1,7 @@
 # How I Prepare Questions
 ### Understanding the basics before anything moves forward
 
-<img src="/assets/images/series-4/part-2.webp" alt="How I Prepare Questions" class="centered-photo" />
+<img src="/assets/images/art/questions.webp" alt="Drawing of a notebook that asks who, what, when, where, why and how" width="1600" height="900" class="centered-photo art" />
 
 When I decide to ask a question, it’s usually because I’m trying to fill in basic gaps — not challenge intent or push an outcome.
 

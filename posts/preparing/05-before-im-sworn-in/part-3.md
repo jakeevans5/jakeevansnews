@@ -1,7 +1,7 @@
 # How I Think About Accountability
 ### Due Diligence Before Authority
 
-<img src="/assets/images/series-5/part-3.webp" alt="How I Think About Accountability" class="centered-photo" />
+<img src="/assets/images/art/rules.webp" alt="Drawing of a straight line drawn along a ruler" width="1600" height="900" class="centered-photo art" />
 
 Before I’m sworn in, accountability looks like due diligence—nothing more and nothing less.
 

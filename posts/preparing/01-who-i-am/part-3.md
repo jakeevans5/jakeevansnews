@@ -1,7 +1,7 @@
 # What Service Means to Me
 ### Listening first, understanding what’s needed, and showing up
 
-<img src="/assets/images/series-1/part-3.webp" alt="What Service Means to Me" class="centered-photo" />
+<img src="/assets/images/art/service.webp" alt="Drawing of a toolbox next to two cups of coffee" width="1600" height="900" class="centered-photo art" />
 
 When I use the word service, I mean something very simple.
 

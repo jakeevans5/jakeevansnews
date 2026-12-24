@@ -1,7 +1,7 @@
 # How I Think About Disagreement
 ### Why slowing down matters more than winning
 
-<img src="/assets/images/series-2/part-2.webp" alt="How I Think About Disagreement" class="centered-photo" />
+<img src="/assets/images/art/disagreement.webp" alt="Drawing of two chairs facing each other over coffee" width="1600" height="900" class="centered-photo art" />
 
 Disagreement doesn’t start with positions for me — it starts with people.
 

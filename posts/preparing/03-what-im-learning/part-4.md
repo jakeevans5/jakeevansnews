@@ -1,7 +1,7 @@
 # Why Some Decisions Take Time
 ### How required steps shape the pace of decisions
 
-<img src="/assets/images/series-3/part-4.webp" alt="Council Agenda" class="centered-photo" />
+<img src="/assets/images/art/time.webp" alt="Drawing of four calendars in a row, the last one with a check mark" width="1600" height="900" class="centered-photo art" />
 
 For a long time, when I saw something taking a while to move through city government, I assumed the simplest explanation.
 

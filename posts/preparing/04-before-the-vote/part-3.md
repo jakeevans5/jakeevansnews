@@ -1,7 +1,7 @@
 # How Board and Commission Service Shaped My Approach
 ### Listening longer and preparing better
 
-<img src="/assets/images/series-4/part-3.jpg" alt="How Board and Commission Service Shaped My Approach" class="centered-photo" />
+<img src="/assets/images/art/boards.webp" alt="Drawing of a meeting table seen from above" width="1600" height="900" class="centered-photo art" />
 
 
 Serving on boards and commissions didn’t change who I am in meetings as much as it deepened habits I already valued.
