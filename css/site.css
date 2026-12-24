@@ -207,3 +207,4 @@ details.all > summary { cursor: pointer; font-weight: 650; padding: 12px 0; colo
 .ybi { display: flex; gap: 20px; align-items: center; } .ybi img { border-radius: 17px; flex: none; }
 @media (max-width: 860px) { .phs { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) { .phn { grid-template-columns: minmax(0, 1fr); } .ph { width: 160px; margin: 0 auto; } }
+.me a { display: inline-block; color: #fff; font-weight: 650; padding-block: 6px; }
