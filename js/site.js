@@ -148,6 +148,11 @@
     ["pointerdown", "wheel", "keydown"].forEach(function (t) { s.addEventListener(t, function (e) { if (t !== "wheel" || Math.abs(e.deltaX) > Math.abs(e.deltaY)) set(false); }, { passive: true }); });
     s.addEventListener("mouseenter", function () { over = true; }); s.addEventListener("mouseleave", function () { over = false; });
     if (window.IntersectionObserver) new IntersectionObserver(function (r) { seen = r[r.length - 1].isIntersecting; }, { threshold: .4 }).observe(s);
+    $$("img", s).forEach(function (i) { // try a photo again if it didn't load
+      var src = i.getAttribute("src").split("?")[0], n = 0, wait = false;
+      function again() { if (wait || n > 2) return; wait = true; n++; setTimeout(function () { wait = false; i.loading = "eager"; i.src = src + "?r=" + n; }, 1500 * n); }
+      i.addEventListener("error", again); if (i.complete && !i.naturalWidth && i.currentSrc) again();
+    });
     play.hidden = false; set(!calm);
     setInterval(function () { if (on && !over && seen && !document.hidden) go(1); }, 3500);
   });
