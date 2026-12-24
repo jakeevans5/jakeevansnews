@@ -10,6 +10,7 @@ Everything visitors see about meetings, projects, votes and money is built from 
 | `data/meetings.json` | One record per meeting: headline, summary, what's next, source, status |
 | `data/votes.json` | One record per council decision |
 | `data/projects.json` | One record per project, with its history and map location |
+| `data/topics.cjs` | The topic pages: what is going on, what is next and the main steps |
 | `data/budget.json` | Budget, spending so far, cash, sales tax, five-year plan, audit |
 | `data/year-2026.json` | The 2026 year in review stories and what to watch |
 | `data/site.json` | Last-updated date, next meeting, missing meetings, corrections |

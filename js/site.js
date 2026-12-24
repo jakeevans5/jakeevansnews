@@ -100,7 +100,9 @@
       rows.forEach(function (r) { var ok = (!q || r.textContent.toLowerCase().indexOf(q) > -1) && (!yr.value || r.dataset.y === yr.value) && (!topic.value || r.dataset.topic === topic.value) && (!res.value || r.dataset.res.split(" ").indexOf(res.value) > -1); r.hidden = !ok; if (ok) n++; });
       $("#v-count").textContent = n === rows.length ? "Showing all " + n + " entries." : n ? "Showing " + n + " of " + rows.length + " entries." : "No entries match. Try a different word or topic.";
     };
-    [vq, topic, res, yr].forEach(function (x) { x.addEventListener("input", filter); }); filter();
+    [vq, topic, res, yr].forEach(function (x) { x.addEventListener("input", filter); });
+    var want = new URLSearchParams(location.search).get("topic"); if (want) topic.value = [].some.call(topic.options, function (o) { return o.value === want; }) ? want : "";
+    filter();
   }
 
   // Property tax estimate
