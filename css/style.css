@@ -608,3 +608,13 @@ html { overflow-x: clip; }
 
 /* Drawn article pictures (tools/art.py) */
 .centered-photo.art { height: auto; aspect-ratio: 16 / 9; border-radius: 6px; box-shadow: none; }
+
+/* About page: links to the articles */
+.readmore { margin-top: 36px; }
+.readmore h2 { font-size: 28px; margin: 0 0 6px; }
+.readmore ul { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.readmore li { border-bottom: 1px solid var(--rule); }
+.readmore a { display: flex; align-items: center; gap: 18px; padding: 14px 0; color: var(--ink); text-decoration: none; }
+.readmore img { flex: none; width: 128px; height: auto; border-radius: 4px; }
+.readmore strong { display: block; font: 650 20px/1.25 var(--serif); color: var(--deep); margin-bottom: 3px; }
+.readmore a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
