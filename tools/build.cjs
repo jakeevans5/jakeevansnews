@@ -217,6 +217,7 @@ page('/about-the-data/', 'Where the information comes from', 'The public records
 <h2>How it is put together</h2><p>Jake Evans compiles this site with help from an AI tool, Claude. Claude reads the records, writes the summaries and compares the figures with the source. Jake decides what is published.</p><p>Right after a meeting, the recap is based on the recording and marked unofficial. It is checked again when the approved minutes come out.</p>
 <h2>What the labels mean</h2><ul><li><strong>From official minutes:</strong> the city has posted the approved minutes.</li><li><strong>From minutes in the agenda packet:</strong> the copy given to council before the meeting where it approves them.</li><li><strong>Unofficial until minutes are approved:</strong> based on the meeting recording and agenda.</li></ul>
 <h2 id="corrections">Corrections</h2>${S.corrections.map(c => `<p><strong>${e(c[0])}.</strong> ${e(c[1])}</p>`).join('')}
+<h2>Visitor counts</h2><p>This site uses <a href="https://www.goatcounter.com">GoatCounter</a> to count visits: which pages people read, what site they came from, and general details such as screen size, browser and location. It does not use cookies, and it does not tell me who you are.</p>
 <h2>Not an official city site</h2><p>This site is Jake’s own. It does not speak for the City of Neosho or the council. If anything here differs from the official record, the official record is correct.</p></div>`);
 page('/404.html', 'Page not found', 'That page is not here.', `<div class="w top" style="min-height:46vh"><h1>That page isn’t here</h1><p style="margin-bottom:24px">It may have moved. Try searching for it.</p>${searchForm('q-404', 'Search the site').replace('class="sr"', 'class="sr" style="border:1.5px solid var(--deep);border-radius:8px"')}</div>`, { hidden: true });
 
@@ -253,7 +254,10 @@ const read = f => fs.readFileSync(f, 'utf8'), hash = s => require('crypto').crea
 const hv = hash(read('css/header.css'));
 for (const f of ['css/site.css', 'css/style.css']) { const s = read(f), n = s.replace(/header\.css(\?v=\w+)?"/, `header.css?v=${hv}"`); if (n !== s) fs.writeFileSync(f, n); }
 const ver = Object.fromEntries(['css/site.css', 'css/style.css', 'js/site.js'].map(f => [f, hash(read(f))]));
+// visit counts (GoatCounter), on every page except ones that only forward somewhere else
+const GC = '<script data-goatcounter="https://jakeevansnews.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+const addCount = s => s.includes('data-goatcounter') || /http-equiv="refresh"/i.test(s) ? s : s.replace(/<\/body>/i, GC + '\n</body>');
 const stamp = d => fs.readdirSync(d, { withFileTypes: true }).forEach(x => { const p = path.join(d, x.name);
   if (x.isDirectory()) return /^(\.git|node_modules)$/.test(x.name) || stamp(p);
-  if (!p.endsWith('.html')) return; const s = read(p), n = s.replace(/"\/((?:css|js)\/[\w.]+)(?:\?v=\w+)?"/g, (m, a) => ver[a] ? `"/${a}?v=${ver[a]}"` : m); if (n !== s) fs.writeFileSync(p, n); });
+  if (!p.endsWith('.html')) return; const s = read(p), n = addCount(s).replace(/"\/((?:css|js)\/[\w.]+)(?:\?v=\w+)?"/g, (m, a) => ver[a] ? `"/${a}?v=${ver[a]}"` : m); if (n !== s) fs.writeFileSync(p, n); });
 stamp('.');

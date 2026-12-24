@@ -19,7 +19,7 @@ Everything visitors see about meetings, projects, votes and money is built from 
 
 ## Update
 1. Edit the files in `data/` (and add any PDF to `records/`).
-2. `node tools/build.cjs` checks the data and builds every page. Run it after any change in `css/` or `js/` too, so phones load the new design files. It stops if something doesn't add up.
+2. `node tools/build.cjs` adds the visit counter (GoatCounter), checks the data and builds every page. Run it after any change in `css/` or `js/` too, so phones load the new design files. It stops if something doesn't add up.
 3. `python3 tools/cards.py` makes share pictures for new pages.
    (`python3 tools/art.py` redraws the pictures in the older articles.)
 4. `python3 tools/check.py` opens every page on a computer and a phone and reports problems.
