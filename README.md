@@ -41,4 +41,4 @@ Street map: U.S. Census Bureau (public domain). Fonts: Public Sans and Newsreade
 Timeline fields in `data/projects.json`: `work` is the date the contract was approved or work began, `end` is the planned finish, `done` is when it finished.
 `python3 tools/money_posts.py FOLDER` makes the Facebook pictures of the dollar and the sales tax.
 
-`js/welcome.js` shows a short note once to each new visitor. Its words match the footer, so change both together.
+`js/welcome.js` shows a short note at the start of every visit (after 30 minutes away). Its words match the footer, so change both together.

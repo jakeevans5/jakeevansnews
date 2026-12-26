@@ -8,7 +8,7 @@ srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(H, dir
 base = f'http://127.0.0.1:{srv.server_port}'; seen, todo, probs, links = set(), ['/'], [], {}
 with sync_playwright() as pw:
     exe = '/usr/bin/google-chrome'
-    b = pw.chromium.launch(executable_path=exe if os.path.exists(exe) else None, args=['--no-sandbox']); pg = b.new_page(); pg.add_init_script("localStorage.setItem('welcome-note-1', '1')"); cur = ['']
+    b = pw.chromium.launch(executable_path=exe if os.path.exists(exe) else None, args=['--no-sandbox']); pg = b.new_page(); pg.add_init_script("localStorage.setItem('welcome-note-seen', Date.now())"); cur = ['']
     pg.on('pageerror', lambda e: probs.append(f'{cur[0]} script error: {e}'))
     pg.on('response', lambda r: r.url.startswith(base) and r.status >= 400 and probs.append(f'{cur[0]} missing: {r.url[len(base):]}'))
     while todo:
