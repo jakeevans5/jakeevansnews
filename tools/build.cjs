@@ -274,11 +274,12 @@ console.log(`Built ${pages.length} pages: ${M.length} meetings, ${P.length} proj
 const read = f => fs.readFileSync(f, 'utf8'), hash = s => require('crypto').createHash('sha1').update(s).digest('hex').slice(0, 8);
 const hv = hash(read('css/header.css'));
 for (const f of ['css/site.css', 'css/style.css']) { const s = read(f), n = s.replace(/header\.css(\?v=\w+)?"/, `header.css?v=${hv}"`); if (n !== s) fs.writeFileSync(f, n); }
-const ver = Object.fromEntries(['css/site.css', 'css/style.css', 'js/site.js'].map(f => [f, hash(read(f))]));
+const ver = Object.fromEntries(['css/site.css', 'css/style.css', 'js/site.js', 'js/welcome.js'].map(f => [f, hash(read(f))]));
 // visit counts (GoatCounter), on every page except ones that only forward somewhere else
 const GC = '<script data-goatcounter="https://jakeevansnews.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>';
+const WN = '<script src="/js/welcome.js" defer></script>', addNote = s => s.includes('/js/welcome.js') || /http-equiv="refresh"/i.test(s) ? s : s.replace(/<\/body>/i, WN + '\n</body>');
 const addCount = s => s.includes('data-goatcounter') || /http-equiv="refresh"/i.test(s) ? s : s.replace(/<\/body>/i, GC + '\n</body>');
 const stamp = d => fs.readdirSync(d, { withFileTypes: true }).forEach(x => { const p = path.join(d, x.name);
   if (x.isDirectory()) return /^(\.git|node_modules)$/.test(x.name) || stamp(p);
-  if (!p.endsWith('.html')) return; const s = read(p), n = addCount(s).replace(/"\/((?:css|js)\/[\w.]+)(?:\?v=\w+)?"/g, (m, a) => ver[a] ? `"/${a}?v=${ver[a]}"` : m); if (n !== s) fs.writeFileSync(p, n); });
+  if (!p.endsWith('.html')) return; const s = read(p), n = addNote(addCount(s)).replace(/"\/((?:css|js)\/[\w.]+)(?:\?v=\w+)?"/g, (m, a) => ver[a] ? `"/${a}?v=${ver[a]}"` : m); if (n !== s) fs.writeFileSync(p, n); });
 stamp('.');
